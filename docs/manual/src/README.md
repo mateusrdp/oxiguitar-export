@@ -2,7 +2,7 @@
 
 This plugin turns a song into an audio file you can share, practise with or load into another program. **File → Export Audio…** plays the whole song, or the selected bars, through every instrument, amp and mixer setting you have, a lot faster than real time, and this plugin writes the result as a **WAV**, **FLAC**, **MP3** or **Opus** file. [How to use it](use-cases.md) shows the dialog.
 
-It replaces the older WAV plugin (up to version 0.1.2): OxiGuitar uses this one even if the old file is still installed, and you can remove the old package, `oxiguitar-wav`.
+It took the place of the older WAV plugin (up to version 0.1.2), which OxiGuitar no longer loads; you can remove the old package, `oxiguitar-wav`.
 
 This plugin needs the MIDI plugin, which makes the sound that gets written. See [its manual](https://mateusrdp.github.io/oxiguitar-midi/).
 
