@@ -4,7 +4,7 @@ The audio export plugin for [OxiGuitar](https://github.com/mateusrdp/oxiguitar),
 
 In plain words: this plugin saves a song as an audio file, with every instrument, amp and mixer setting you hear in OxiGuitar. WAV and FLAC keep every detail (FLAC at about half the size); MP3 and Opus are small files for sharing. The [manual](https://mateusrdp.github.io/oxiguitar-export/) explains sample rates, bit depth, dither and lossy formats.
 
-- Plugin file `export.oxp`, id `oxiguitar.export`. Until 0.1.2 it was the WAV plugin (`oxiguitar-wav`, `wav.oxp`, id `oxiguitar.wav`); it replaces that id, so OxiGuitar uses this one even when the old file is still installed. You can remove the old package (`oxiguitar-wav`, or the Flatpak `io.github.mateusrdp.OxiGuitar.Plugin.wav`).
+- Plugin file `export.oxp`, id `oxiguitar.export`. Until 0.1.2 it was the WAV plugin (`oxiguitar-wav`, `wav.oxp`, id `oxiguitar.wav`); OxiGuitar no longer loads that old file, which was built for an older plugin interface. You can remove the old package (`oxiguitar-wav`, or the Flatpak `io.github.mateusrdp.OxiGuitar.Plugin.wav`).
 - Each format's choices show in the export dialog under its **Format** list, kept with **Export…** and forgotten with **Cancel**:
 
 | Format | Choices | Default |
@@ -24,7 +24,7 @@ The manual is at <https://mateusrdp.github.io/oxiguitar-export/>. Its source is 
 
 ## Install
 
-Every [release](https://github.com/mateusrdp/oxiguitar-export/releases) holds a zip per system (Linux x86_64 and ARM64, Windows x86_64 and ARM64, macOS), a `.deb` and an `.rpm` for Linux, a per-user Windows installer (no administrator needed), a macOS `.pkg`, and a `SHA256SUMS` file. The [manual's install page](https://mateusrdp.github.io/oxiguitar-export/install.html) says which one to use and how to keep it updated. The plugin needs OxiGuitar 0.24 or later (plugin interface 2.0); its 0.2 releases work with 0.21.2 and later.
+Every [release](https://github.com/mateusrdp/oxiguitar-export/releases) holds a zip per system (Linux x86_64 and ARM64, Windows x86_64 and ARM64, macOS), a `.deb` and an `.rpm` for Linux, a per-user Windows installer (no administrator needed), a macOS `.pkg`, and a `SHA256SUMS` file. The [manual's install page](https://mateusrdp.github.io/oxiguitar-export/install.html) says which one to use and how to keep it updated. The plugin needs OxiGuitar 0.25 or later (plugin interface 3.0); its 0.2 releases work with 0.21.2 and later.
 
 ## Build and test
 
