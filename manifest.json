@@ -1,5 +1,5 @@
 {
-  "interface": "2.0",
+  "interface": "3.0",
   "id": "oxiguitar.export",
   "name": "Audio export",
   "version": "0.5.0",
@@ -7,7 +7,6 @@
   "authors": ["The OxiGuitar contributors"],
   "license": "GPL-3.0-or-later",
   "homepage": "https://github.com/mateusrdp/oxiguitar-export",
-  "replaces": ["oxiguitar.wav"],
   "exporters": [
     { "id": "wav", "name": "WAV Audio", "extension": "wav", "kind": "audio", "options": "wav-options" },
     { "id": "flac", "name": "FLAC Audio", "extension": "flac", "kind": "audio", "options": "flac-options" },

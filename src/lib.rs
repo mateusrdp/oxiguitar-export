@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! OxiGuitar's audio export plugin (plugin interface 1.16; M4 slice 7,
-//! PLAY-7; mateusrdp/oxiguitar#313): the formats of File → Export Audio….
+//! OxiGuitar's audio export plugin (M4 slice 7, PLAY-7; mateusrdp/oxiguitar#313): the formats of File → Export Audio….
 //! OxiGuitar renders the score and hands the sound over in pieces; this
 //! plugin encodes it, and OxiGuitar writes the bytes to the file.
 //!
@@ -14,9 +13,7 @@
 //!   changes a draft: OK on the export dialog keeps the picks in the
 //!   plugin's settings before the export starts, Cancel forgets them
 //!   ([`choices`]).
-//! - It was the WAV plugin (`oxiguitar.wav`) until 0.1.2: its manifest
-//!   `replaces` that id, so a leftover `wav.oxp` counts as an older
-//!   version of this one.
+//! - It was the WAV plugin (`oxiguitar.wav`) until 0.1.2.
 
 use std::sync::Mutex;
 
