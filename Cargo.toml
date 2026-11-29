@@ -23,7 +23,8 @@ oxp = []
 # The SDK, from OxiGuitar's repository at the tag of the release this is
 # built for (0.21.2: interface 1.11, an export's options in the export
 # dialog). Nothing of OxiGuitar's is on crates.io.
-# Now at v0.24.0 (plugin interface 2.0, mateusrdp/oxiguitar#346).
+# Now at a commit of mateusrdp/oxiguitar#358 (plugin interface 3.0) until
+# OxiGuitar 0.25.0 tags it.
 oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
 
 # The encoders, all pure Rust, used as published (CREDITS in README.md).
