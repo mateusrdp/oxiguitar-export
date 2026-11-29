@@ -6,6 +6,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-29
+
 ### Changed
 
 - **Plugin interface 3.0** (mateusrdp/oxiguitar#358): the manifest asks for `"3.0"` and the SDK is at the commit of that pull request until OxiGuitar 0.25.0 tags it. Interface 3.0 keeps one version of every message and nothing for older plugins. The manifest no longer names `oxiguitar.wav` as the plugin it replaces; OxiGuitar 0.25 doesn't load that old plugin anyway. It needs OxiGuitar 0.25 or later, which no longer loads plugins built for interface 2.
