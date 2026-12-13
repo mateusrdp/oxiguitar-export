@@ -1,744 +1,3376 @@
 {
   "version": "1.0.0",
   "project": {
-    "name": "oxiguitar-wav",
-    "description": "oxiguitar-wav plugin for OxiGuitar",
+    "name": "oxiguitar-export",
     "languages": [
-      "json",
       "rust",
+      "python",
       "slint",
-      "toml"
+      "shell",
+      "yaml",
+      "markdown",
+      "toml",
+      "json"
     ],
     "frameworks": [
       "Slint"
     ],
-    "analyzedAt": "2026-11-26T22:00:00.000Z",
-    "analyzedCommit": "ccd43e3d05ff45ea6b6dce9a3ef4579d4bee4309"
+    "description": "OxiGuitar's audio export plugin: File → Export Audio… plays the whole song, or the selected bars, through every instrument, amp and mixer setting, faster than real time, and writes the result as a WAV, FLAC, MP3 or Opus file, each format with its own choices in the export dialog. All four encoders are pure Rust — WAV is the project's own code, FLAC, MP3 and Opus go through rusty_flac, rusty_mp3 and opus-pure, used as published — so there are no C libraries. It took the place of the older WAV plugin (oxiguitar.wav, up to version 0.1.2) and needs the MIDI plugin, which makes the sound. Fully offline: it uploads and downloads nothing.",
+    "analyzedAt": "2026-12-12T05:43:03.000Z",
+    "gitCommitHash": "874ee3e4f4ce7154de8a72409d167cf246395733"
   },
   "nodes": [
     {
-      "id": "file:.github/workflows/ci.yml",
+      "id": "pipeline:.github/workflows/ci.yml",
+      "name": "ci.yml",
       "type": "pipeline",
-      "name": "CI",
-      "summary": "Build and test",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "GitHub Actions CI: formatting, lint, tests and the licence check, with ci-success as the final job branch rules require before anything merges into develop or main. It installs the build packages with scripts/apt-install.sh and runs scripts/test-all.py --features-only per system (the Rust tests plus the Features-page check), and cargo-deny checks dependency licences. The MSRV lives here too (CLAUDE.md: rust-version in Cargo.toml, MSRV in ci.yml).",
       "tags": [
-        "ci"
+        "ci",
+        "github-actions",
+        "rust",
+        "testing"
       ],
-      "complexity": "simple",
-      "filePath": ".github/workflows/ci.yml"
+      "complexity": "simple"
     },
     {
-      "id": "file:.github/workflows/docs.yml",
+      "id": "pipeline:.github/workflows/docs.yml",
+      "name": "docs.yml",
       "type": "pipeline",
-      "name": "Docs",
-      "summary": "Documentation build",
+      "filePath": ".github/workflows/docs.yml",
+      "summary": "The manual workflow: on pull requests that touch docs/manual/ it builds the mdBook manual so broken links and missing pages show up before the merge; on pushes to main (so it describes the released plugin) and by hand it builds and publishes it to GitHub Pages at https://mateusrdp.github.io/oxiguitar-export/.",
       "tags": [
-        "ci"
+        "ci",
+        "github-actions",
+        "documentation",
+        "mdbook"
       ],
-      "complexity": "simple",
-      "filePath": ".github/workflows/docs.yml"
+      "complexity": "simple"
     },
     {
-      "id": "file:.github/workflows/publish.yml",
+      "id": "pipeline:.github/workflows/publish.yml",
+      "name": "publish.yml",
       "type": "pipeline",
-      "name": "Publish",
-      "summary": "Publish artifacts",
+      "filePath": ".github/workflows/publish.yml",
+      "summary": "Tells the package repositories and winget when the maintainer publishes a release: oxiguitar-packages' reusable plugin-publish.yml checks the release holds every file and sum, then sends the event. It needs the PACKAGES_TOKEN and WINGET_TOKEN secrets; without them nothing is sent and the run says so.",
       "tags": [
-        "ci"
+        "ci",
+        "github-actions",
+        "release",
+        "packaging"
       ],
-      "complexity": "simple",
-      "filePath": ".github/workflows/publish.yml"
+      "complexity": "simple"
     },
     {
-      "id": "file:.github/workflows/release.yml",
+      "id": "pipeline:.github/workflows/release.yml",
+      "name": "release.yml",
       "type": "pipeline",
-      "name": "Release",
-      "summary": "Create releases",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "Test builds and releases: oxiguitar-packages' reusable plugin-release.yml runs build-oxp.sh on each system and makes a zip per target, a .deb and an .rpm (oxiguitar-export), a per-user Windows installer, a macOS .pkg and SHA256SUMS. On pull requests and pushes to develop/main nothing is released — the files stay under the run for 14 days with a ~dev version (the test builds); on a pushed v* tag they become a draft release, and publishing the draft starts publish.yml.",
       "tags": [
-        "ci"
+        "ci",
+        "github-actions",
+        "release",
+        "packaging"
       ],
-      "complexity": "simple",
-      "filePath": ".github/workflows/release.yml"
+      "complexity": "simple"
     },
     {
-      "id": "file:README.md",
-      "type": "document",
-      "name": "README",
-      "summary": "wav plugin overview",
-      "tags": [
-        "docs"
-      ],
-      "complexity": "simple",
-      "filePath": "README.md"
-    },
-    {
-      "id": "file:CHANGELOG.md",
-      "type": "document",
-      "name": "CHANGELOG",
-      "summary": "Version history",
-      "tags": [
-        "docs"
-      ],
-      "complexity": "simple",
-      "filePath": "CHANGELOG.md"
-    },
-    {
-      "id": "file:CONTRIBUTING.md",
-      "type": "document",
-      "name": "CONTRIBUTING",
-      "summary": "Contributor guidelines",
-      "tags": [
-        "docs"
-      ],
-      "complexity": "simple",
-      "filePath": "CONTRIBUTING.md"
-    },
-    {
-      "id": "file:Cargo.toml",
-      "type": "config",
+      "id": "config:Cargo.toml",
       "name": "Cargo.toml",
-      "summary": "Dependencies",
+      "type": "config",
+      "filePath": "Cargo.toml",
+      "summary": "The crate manifest: package oxiguitar-export-plugin (version 0.6.2, edition 2024, rust-version 1.99, GPL-3.0-or-later, publish = false), library oxiguitar_export_plugin — an ordinary lib for tests, export.oxp when built with --features oxp --crate-type cdylib (build-oxp.sh). The SDK oxiguitar-plugin comes from OxiGuitar's repository at tag v0.29.0 (nothing of OxiGuitar's is on crates.io); the encoders rusty_flac 0.5.1, rusty_mp3 1.0.6 and opus-pure 0.2.3, all pure Rust used as published. Lints deny unsafe outside export_plugin! and warn on missing docs; the release profile is thin-LTO, one codegen unit, stripped. Its own workspace wherever the folder is copied.",
       "tags": [
-        "config"
+        "rust",
+        "cargo",
+        "config",
+        "plugin"
       ],
-      "complexity": "simple",
-      "filePath": "Cargo.toml"
+      "complexity": "simple"
     },
     {
-      "id": "file:clippy.toml",
-      "type": "config",
+      "id": "config:clippy.toml",
       "name": "clippy.toml",
-      "summary": "Clippy config",
+      "type": "config",
+      "filePath": "clippy.toml",
+      "summary": "Clippy policy: msrv 1.99, and unwrap, expect, panic and indexing-slicing are allowed in tests.",
       "tags": [
-        "config"
+        "rust",
+        "clippy",
+        "config",
+        "lint"
       ],
-      "complexity": "simple",
-      "filePath": "clippy.toml"
+      "complexity": "simple"
     },
     {
-      "id": "file:deny.toml",
-      "type": "config",
+      "id": "config:deny.toml",
       "name": "deny.toml",
-      "summary": "Cargo deny",
+      "type": "config",
+      "filePath": "deny.toml",
+      "summary": "The cargo-deny configuration: CI fails on any dependency whose licence is not on the GPL-3.0-compatible allow-list, on known security advisories (yanked crates denied), and on crates from unknown sources. The six shipped targets are listed so cargo-deny ignores dependencies no build of ours compiles; oxiguitar's git repository is the only allowed git source (the SDK comes by tag), crates.io the only registry.",
       "tags": [
-        "config"
+        "rust",
+        "cargo",
+        "config",
+        "licence",
+        "security"
       ],
-      "complexity": "simple",
-      "filePath": "deny.toml"
+      "complexity": "simple"
     },
     {
-      "id": "file:rustfmt.toml",
-      "type": "config",
-      "name": "rustfmt.toml",
-      "summary": "Rustfmt config",
-      "tags": [
-        "config"
-      ],
-      "complexity": "simple",
-      "filePath": "rustfmt.toml"
-    },
-    {
-      "id": "file:manifest.json",
-      "type": "config",
+      "id": "config:manifest.json",
       "name": "manifest.json",
-      "summary": "Plugin manifest",
+      "type": "config",
+      "filePath": "manifest.json",
+      "summary": "The plugin manifest: id oxiguitar.export, name 'Audio export', version 0.6.2, asking plugin interface 3.0. It lists the four exporters — wav, flac, mp3, opus, each with its name, extension, kind audio and options view (wav-options and friends) — points ui at ui/export.slint, and defines the four views, all the FormatOptions component placed in the export dialog. Since 0.6.2 it names the manual (the manual key, mateusrdp/oxiguitar-ai#29), where OxiGuitar's AI assistant reads how to use the plugin.",
       "tags": [
-        "config"
+        "plugin",
+        "manifest",
+        "config",
+        "export"
       ],
-      "complexity": "simple",
-      "filePath": "manifest.json"
+      "complexity": "simple"
+    },
+    {
+      "id": "config:rustfmt.toml",
+      "name": "rustfmt.toml",
+      "type": "config",
+      "filePath": "rustfmt.toml",
+      "summary": "The rustfmt configuration: edition 2024, max width 100, field init shorthand.",
+      "tags": [
+        "rust",
+        "rustfmt",
+        "config",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "type": "document",
+      "filePath": "CHANGELOG.md",
+      "summary": "The Keep-a-Changelog record: [Unreleased] security — serde_json 1.0.157 for RUSTSEC-2026-0649 and -0650; 0.6.2 — the manifest names the manual (mateusrdp/oxiguitar-ai#29), the SDK at tag v0.29.0 (interface 3.3); 0.6.1 — the SDK at tag v0.25.0; 0.6.0 — plugin interface 3.0 (mateusrdp/oxiguitar#358); 0.5.0 — interface 2.0 (#346); and earlier versions.",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "name": "CLAUDE.md",
+      "type": "document",
+      "filePath": "CLAUDE.md",
+      "summary": "The agent's standing rules for this repository ('Working on oxiguitar-export with Claude'): libraries exactly as published, never commit the corpus, no telemetry, uploads or downloads, no emojis, no commit trailers, PRs stacked and opened through the REST API, git only as step-by-step instructions for the maintainer; every feature comes with its tests and a row on the Features page, and scripts/test-all.py must pass before every PR. The repository section: develop is the default branch, nothing from this repository goes on crates.io, Rust 1.99 (rust-version in Cargo.toml, MSRV in ci.yml).",
+      "tags": [
+        "documentation",
+        "agent",
+        "rules",
+        "process"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "name": "CONTRIBUTING.md",
+      "type": "document",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "How to contribute: every feature has tests and a row on the manual's Features page (docs/manual/src/features.md) naming them, added or updated in the same pull request; run python3 scripts/test-all.py before opening one — everything must pass. CI checks the Features page on every system it tests; the full run, against the newest OxiGuitar release, is yours.",
+      "tags": [
+        "documentation",
+        "contributing",
+        "process",
+        "testing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "type": "document",
+      "filePath": "README.md",
+      "summary": "The repository README: what the plugin does (File → Export Audio… turns the song's sound into a WAV, FLAC, MP3 or Opus file, each format with its own choices), the build and test commands (cargo test, build-oxp.sh, scripts/test-all.py), credits for the pure-Rust encoders, and the history — it lived in the OxiGuitar repository until its version 0.11.0, and was the WAV plugin (oxiguitar.wav) until 0.1.2. GPL-3.0-or-later.",
+      "tags": [
+        "documentation",
+        "readme",
+        "overview"
+      ],
+      "complexity": "simple"
     },
     {
       "id": "file:build-oxp.sh",
-      "type": "script",
       "name": "build-oxp.sh",
-      "summary": "Build script",
+      "type": "file",
+      "filePath": "build-oxp.sh",
+      "summary": "The .oxp packer: builds the release cdylib (NAME=export, LIBRARY=oxiguitar_export_plugin, --features oxp) and bundles dist/export-VERSION-SYSTEM-ARCH.oxp; on macOS it makes a universal binary. release.yml runs it on each system to make the release and test-build files.",
       "tags": [
-        "script"
+        "shell",
+        "build",
+        "packaging",
+        "oxp"
       ],
-      "complexity": "simple",
-      "filePath": "build-oxp.sh"
+      "complexity": "simple"
     },
     {
-      "id": "file:CLAUDE.md",
+      "id": "document:docs/manual/src/README.md",
+      "name": "README.md",
       "type": "document",
-      "name": "CLAUDE",
-      "summary": "Dev guidelines",
+      "filePath": "docs/manual/src/README.md",
+      "summary": "The manual's overview: File → Export Audio… renders the whole song or the selected bars through every instrument, amp and mixer setting, faster than real time, and writes a WAV, FLAC, MP3 or Opus file. It took the place of the older WAV plugin (up to 0.1.2) and needs the MIDI plugin for the sound. Then a little digital audio: sample rate (44.1 vs 48 kHz), bit depth (16/24/32-bit float), why 16-bit needs dither (the plugin adds it by itself), lossless (WAV, FLAC) vs lossy (MP3, Opus) and bitrate/VBR, and gapless playback via the recorded encoder padding.",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "overview",
+        "mdbook"
       ],
-      "complexity": "simple",
-      "filePath": "CLAUDE.md"
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/SUMMARY.md",
-      "type": "document",
+      "id": "document:docs/manual/src/SUMMARY.md",
       "name": "SUMMARY.md",
-      "summary": "Table of contents",
-      "tags": [
-        "docs"
-      ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/SUMMARY.md"
-    },
-    {
-      "id": "file:docs/manual/src/README.md",
       "type": "document",
-      "name": "README",
-      "summary": "Manual intro",
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "summary": "The mdBook table of contents: the overview (README) plus How to use it (use-cases), Architecture and strategy (how-it-works), Requirements and assumptions (requirements), Installing (install), Features and their tests (features), Testing (testing) and Credits (credits).",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "mdbook",
+        "table-of-contents"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/README.md"
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/features.md",
+      "id": "document:docs/manual/src/credits.md",
+      "name": "credits.md",
       "type": "document",
-      "name": "Features",
-      "summary": "Feature list",
+      "filePath": "docs/manual/src/credits.md",
+      "summary": "Credits: OxiGuitar's plugin SDK (oxiguitar-plugin, plus oxiguitar-host and oxiguitar-plugin-test for the tests; MIT OR Apache-2.0), rusty_flac and rusty_mp3 by Mata Network (Apache-2.0), opus-pure by Stephen Berry and restsend.com, a port of libopus (BSD-3-Clause), and Rust itself. The WAV writer and the dither are the project's own code. The standards (FLAC and Ogg from Xiph.Org, Opus from the IETF, MP3 from Fraunhofer/MPEG, the gapless Info tag from LAME) and the tools (mdBook, cargo-deny) are thanked too.",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "credits",
+        "licence"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/features.md"
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/install.md",
+      "id": "document:docs/manual/src/features.md",
+      "name": "features.md",
       "type": "document",
-      "name": "Installation",
-      "summary": "Install guide",
+      "filePath": "docs/manual/src/features.md",
+      "summary": "The Features page: every feature and the cargo test names that check it, in one table — four formats; WAV (16-bit with dither, 24-bit, 32-bit float, 44.1/48 kHz, the 4 GB stop); FLAC (16/24-bit, streamed in pieces); MP3 (VBR V0/V2/V4 or CBR 128–320 kbps, gapless); Opus (96–256 kbps, always 48 kHz); each format's choices (every choice has options and a default among them, the dialog's changes are a draft kept with Export and forgotten with Cancel, drawn by ui/export.slint); and a working plugin file (.oxp keeps the contract with this repository's SDK version and with the newest OxiGuitar release). test-all.py fails when a feature names no test or names one that doesn't exist.",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "features",
+        "testing"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/install.md"
+      "complexity": "moderate"
     },
     {
-      "id": "file:docs/manual/src/usage.md",
+      "id": "document:docs/manual/src/how-it-works.md",
+      "name": "how-it-works.md",
       "type": "document",
-      "name": "Usage",
-      "summary": "Usage guide",
+      "filePath": "docs/manual/src/how-it-works.md",
+      "summary": "Architecture and strategy: the plugin is an exporter — OxiGuitar renders the score to a stream of sound and the plugin encodes and writes it. WAV is own code with one-step-wide triangular dither from a fixed generator (the same song always exports to the same file); FLAC, MP3 and Opus go through the pure-Rust rusty_flac, rusty_mp3 and opus-pure, used as published, so there are no C libraries. MP3 carries a LAME Info/Xing tag and Opus the pre-skip, so players cut the padding and play gaplessly; a file is written under a temporary name and takes its real name only when whole. Each format's choices show in the dialog only while that format is picked; Export… keeps them, Cancel forgets them. Then the current limitations (two sample rates, no tags, no stems, no normalising, WAV's 4 GB), what is left out on purpose (C libraries, more formats, uploading anywhere) and where you can help (tags, stems, listening tests).",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "architecture",
+        "design"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/usage.md"
+      "complexity": "moderate"
     },
     {
-      "id": "file:docs/manual/src/architecture.md",
+      "id": "document:docs/manual/src/install.md",
+      "name": "install.md",
       "type": "document",
-      "name": "Architecture",
-      "summary": "Architecture overview",
+      "filePath": "docs/manual/src/install.md",
+      "summary": "Installing: from a release (a zip per system, .deb, .rpm, Flatpak, a per-user Windows setup, a macOS .pkg and SHA256SUMS) or by copying export.oxp into the plugins folder (the three systems' paths are tabulated); Tools → Plugins… lists, switches off or removes it. On macOS a downloaded file may need its quarantine mark cleared (xattr -d com.apple.quarantine). Linux package managers: the oxiguitar-export package from the signed GitHub Pages repository, with the apt and dnf setup commands, and the Flatpak extension route (io.github.mateusrdp.OxiGuitar.Plugin.export) for OxiGuitar's sandbox.",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "install",
+        "packaging"
       ],
-      "complexity": "moderate",
-      "filePath": "docs/manual/src/architecture.md"
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/testing.md",
+      "id": "document:docs/manual/src/requirements.md",
+      "name": "requirements.md",
       "type": "document",
-      "name": "Testing",
-      "summary": "Testing guide",
+      "filePath": "docs/manual/src/requirements.md",
+      "summary": "Requirements and assumptions: OxiGuitar 0.25 or later (plugin interface 3.0; plugin 0.2 worked with OxiGuitar 0.21.2 and later), the MIDI plugin for the sound, and Windows, macOS or Linux. Assumptions: you export something already open (opening a score takes a plugin for its format), and a WAV file holds at most 4 GB — over three hours of sound.",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "requirements"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/testing.md"
+      "complexity": "simple"
     },
     {
-      "id": "file:docs/manual/src/credits.md",
+      "id": "document:docs/manual/src/testing.md",
+      "name": "testing.md",
       "type": "document",
-      "name": "Credits",
-      "summary": "Acknowledgments",
+      "filePath": "docs/manual/src/testing.md",
+      "summary": "Testing: everything runs with python3 scripts/test-all.py on your own machine. You need Rust from rustup, git, Python 3.8+ (nothing via pip) and, on Linux, the build libraries (libasound2-dev, libpipewire-0.3-dev, libclang-dev and their Fedora names). It runs every Rust test, the plugin against the newest OxiGuitar release (fetched once into the shared ~/.cache/oxiguitar-test-all cache, building oxiguitar-cli and oxiguitar-plugin-test and running the plugin contract), and the Features-page check. Results land in target/test-all/<date>-<time>/ (summary.md, test-all.log); exit 0 passed, 1 failed, 2 could not start; other systems are skipped, not failures. Failure steps: update to newest develop, look for an issue, else open one named 'test-all: <first failing test>' with the summary and log. Options: --release, --ignore-rust-version, --core DIR, --out DIR.",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "testing",
+        "ci"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/credits.md"
+      "complexity": "moderate"
     },
     {
-      "id": "file:docs/manual/src/contributing.md",
+      "id": "document:docs/manual/src/use-cases.md",
+      "name": "use-cases.md",
       "type": "document",
-      "name": "Contributing",
-      "summary": "Dev guidelines",
+      "filePath": "docs/manual/src/use-cases.md",
+      "summary": "How to use it, step by step with screenshots: open the song, File → Export Audio…, pick a Format, set the format's choices and What (whole song or selected bars), Tempo (as written or the practice speed) and the metronome's clicks, then Export… and choose where to save. A table of each format's choices and defaults (WAV 24-bit 48 kHz, FLAC 24-bit 48 kHz, MP3 V2 about 190 kbps 44.1 kHz, Opus 160 kbps always 48 kHz). Practising with it: loop a hard passage (MP3 and Opus exports are gapless), slow it down at the practice speed, make a backing track by muting. oxiguitar-cli export SONG.gp5 SONG.flac uses the last kept choices. Nothing needs a sound card; the temporary-name rename leaves nothing behind on cancel or failure.",
       "tags": [
-        "docs"
+        "documentation",
+        "manual",
+        "usage",
+        "examples"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/src/contributing.md"
+      "complexity": "simple"
     },
     {
-      "id": "file:.github/dependabot.yml",
-      "type": "config",
+      "id": "class:scripts/test-all.py:Cargo",
+      "type": "class",
+      "name": "Cargo",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        312,
+        469
+      ],
+      "summary": "Drives cargo for the Rust half of the run: builds every test binary with cargo test --no-run (learning which package and target each one is from the JSON compiler-artifact messages), lists the tests that would run and the ignored ones, then runs them with --no-fail-fast, parsing results, failure output and crashes as they stream.",
+      "tags": [
+        "cargo",
+        "testing",
+        "rust"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:scripts/test-all.py:Out",
+      "type": "class",
+      "name": "Out",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        69,
+        136
+      ],
+      "summary": "The terminal and the log file: every line goes to both, with colour and a redrawn progress bar on a real terminal (or a line every 30 s otherwise), a lock so streamed output from threads stays intact, and ANSI sequences turned on for Windows consoles.",
+      "tags": [
+        "output",
+        "logging",
+        "progress-bar"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/choices.rs:Field",
+      "name": "Field",
+      "type": "class",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        80,
+        89
+      ],
+      "summary": "One choice: its key in the format's settings object (and its widget's id), its label in the dialog, each option's key and title, and the index picked until the user picks one. The six instances are private constants — WAV_DEPTH (16/24/32f, default 24-bit), FLAC_DEPTH (16/24), RATE (44.1/48, default 48), MP3_RATE (default 44.1), MP3_QUALITY (V0/V2/V4 or 320/256/192/128 kbps, default V2) and OPUS_BITRATE (96–256 kbps, default 160).",
+      "tags": [
+        "rust",
+        "choices",
+        "field",
+        "dialog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/choices.rs:Kind",
+      "name": "Kind",
+      "type": "class",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        13,
+        22
+      ],
+      "summary": "The four formats, in the order of the export dialog's list: Wav (PCM, every program opens it), Flac (lossless, about half as large), Mp3 (lossy, plays everywhere), Opus in Ogg (lossy and small). Carries the ALL constant and the id/options/of/fields/note methods (nodes of their own).",
+      "tags": [
+        "rust",
+        "enum",
+        "formats",
+        "choices"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/choices.rs:Picks",
+      "name": "Picks",
+      "type": "class",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        197,
+        197
+      ],
+      "summary": "One format's picks: a tuple struct over Vec<(&'static str, &'static str)>, each choice's key by the picked option's key. get() looks a choice up (\"\" when absent) and rate() parses the rate pick.",
+      "tags": [
+        "rust",
+        "choices",
+        "picks",
+        "settings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/flac.rs:Flac",
+      "name": "Flac",
+      "type": "class",
+      "filePath": "src/flac.rs",
+      "lineRange": [
+        23,
+        28
+      ],
+      "summary": "A FLAC export under way: the rusty_flac Encoder, the pcm Quantizer for the piece's samples, and the piece's samples as integers kept in a reused Vec to save allocations. start, samples and finish are the nodes of their own.",
+      "tags": [
+        "rust",
+        "flac",
+        "encoder",
+        "state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/lib.rs:ExportPlugin",
+      "name": "ExportPlugin",
+      "type": "class",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        230,
+        233
+      ],
+      "summary": "The plugin: one Exporter and one Options per Kind::ALL format, built by Plugin::start from the Host (each holding a clone). audio_exporter(id) finds the format by its exporter id and hands back its Exporter; ui() returns the plugin itself, whose Ui impl (shown/callback/closed) routes the options views to the matching Options — the delegating implementations get no nodes of their own.",
+      "tags": [
+        "rust",
+        "plugin",
+        "export",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/lib.rs:Exporter",
+      "name": "Exporter",
+      "type": "class",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        99,
+        103
+      ],
+      "summary": "One format's exporter: the Kind it encodes, the Host, and the export under way as Mutex<Option<Encoding>> (its export() helper locks, recovering a poisoned lock). Its AudioExporter impl delegates: start reads the settings and calls Encoding::start, samples and finish delegate to the Encoding (finish returns the default end when cancelled).",
+      "tags": [
+        "rust",
+        "exporter",
+        "audio-exporter",
+        "plugin"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/lib.rs:Options",
+      "name": "Options",
+      "type": "class",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        143,
+        148
+      ],
+      "summary": "A format's options — the view the export dialog shows under its list of formats. It changes a draft of the plugin's settings (Mutex<Option<Map>>, set once something was picked): current() is the draft or what is saved; properties() builds the view; choose() records a pick in the draft; closed(ok) writes the draft with OK (host.set_settings) and forgets it with Cancel — ExportPlugin::closed (the Ui impl) delegates here.",
+      "tags": [
+        "rust",
+        "options",
+        "dialog",
+        "draft"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/mp3.rs:Mp3",
+      "name": "Mp3",
+      "type": "class",
+      "filePath": "src/mp3.rs",
+      "lineRange": [
+        18,
+        21
+      ],
+      "summary": "An MP3 export under way: the rusty_mp3 Mp3Encoder and the rate it encodes at. config, start, drain, samples and finish are the nodes of their own.",
+      "tags": [
+        "rust",
+        "mp3",
+        "encoder",
+        "state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/opus.rs:Opus",
+      "name": "Opus",
+      "type": "class",
+      "filePath": "src/opus.rs",
+      "lineRange": [
+        25,
+        34
+      ],
+      "summary": "An Opus export under way: the opus-pure OpusEncoder and OggOpusWriter, the samples waiting for a whole packet (pending), the stereo frames handed over and the header's pre-skip, and a reused packet buffer. start, encode, samples and finish are the nodes of their own. The module's RATE constant (48 kHz) and FRAME constant (960 frames, 20 ms) carry the format's fixed sizes.",
+      "tags": [
+        "rust",
+        "opus",
+        "encoder",
+        "state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/pcm.rs:Quantizer",
+      "name": "Quantizer",
+      "type": "class",
+      "filePath": "src/pcm.rs",
+      "lineRange": [
+        10,
+        15
+      ],
+      "summary": "Turns the mixer's samples (full scale ±1) into integers of one depth: the bits (16 or 24) and the dither's xorshift generator state, seeded to the same value for every export. new, next and sample are the nodes of their own.",
+      "tags": [
+        "rust",
+        "pcm",
+        "quantizer",
+        "dither"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/wav.rs:Depth",
+      "name": "Depth",
+      "type": "class",
+      "filePath": "src/wav.rs",
+      "lineRange": [
+        17,
+        24
+      ],
+      "summary": "What a WAV file holds: Sixteen (16-bit integers, as CDs), TwentyFour (24-bit integers) or Float (32-bit floating point). of() maps the choices key to a depth, bytes() gives the bytes a sample.",
+      "tags": [
+        "rust",
+        "wav",
+        "enum",
+        "depth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/wav.rs:Wav",
+      "name": "Wav",
+      "type": "class",
+      "filePath": "src/wav.rs",
+      "lineRange": [
+        84,
+        89
+      ],
+      "summary": "A WAV export under way: the depth, the rate, the frames written so far, and the pcm Quantizer (16-bit dither for Sixteen, otherwise 24-bit rounding). start, samples and finish are the nodes of their own.",
+      "tags": [
+        "rust",
+        "wav",
+        "encoder",
+        "state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/dependabot.yml",
       "name": "dependabot.yml",
-      "summary": "Automated dependency updates",
-      "tags": [
-        "config"
-      ],
-      "complexity": "simple",
-      "filePath": ".github/dependabot.yml"
-    },
-    {
-      "id": "file:.github/pull_request_template.md",
-      "type": "docs",
-      "name": "PR template",
-      "summary": "PR checklist",
-      "tags": [
-        "docs"
-      ],
-      "complexity": "simple",
-      "filePath": ".github/pull_request_template.md"
-    },
-    {
-      "id": "file:docs/manual/book.toml",
       "type": "config",
-      "name": "book.toml",
-      "summary": "mdBook config",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Dependabot: weekly version-update pull requests into develop for the Rust crates and the workflows' actions, five open at a time. The oxiguitar-* git-tag crates are ignored — they move by hand with each OxiGuitar release, and dependabot would propose unresolvable tags.",
       "tags": [
+        "ci",
+        "dependabot",
+        "config",
+        "dependencies"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/manual/book.toml",
+      "name": "book.toml",
+      "type": "config",
+      "filePath": "docs/manual/book.toml",
+      "summary": "The mdBook configuration for the manual: title 'Audio export plugin manual', sources in src/, published to GitHub Pages by docs.yml. The git-repository and edit URLs point at mateusrdp/oxiguitar-export; search is on, light theme with navy dark.",
+      "tags": [
+        "documentation",
+        "mdbook",
         "config"
       ],
-      "complexity": "simple",
-      "filePath": "docs/manual/book.toml"
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tests/suite.json",
+      "name": "suite.json",
+      "type": "config",
+      "filePath": "tests/suite.json",
+      "summary": "The plugin test suite's declaration: repository mateusrdp/oxiguitar-export, one plugin — name export, package oxiguitar-export-plugin, library oxiguitar_export_plugin. scripts/test-all.py reads it to know what to build and check against the newest OxiGuitar release.",
+      "tags": [
+        "test",
+        "config",
+        "suite",
+        "plugin"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.github/pull_request_template.md",
+      "name": "pull_request_template.md",
+      "type": "document",
+      "filePath": ".github/pull_request_template.md",
+      "summary": "The pull request template: its checklist includes updating Docs, CHANGELOG.md and ROADMAP.md where relevant.",
+      "tags": [
+        "documentation",
+        "github",
+        "pull-request",
+        "template"
+      ],
+      "complexity": "simple"
     },
     {
       "id": "file:scripts/apt-install.sh",
-      "type": "script",
+      "type": "file",
       "name": "apt-install.sh",
-      "summary": "System dependency installer",
+      "filePath": "scripts/apt-install.sh",
+      "summary": "Installs packages on a GitHub Actions Ubuntu runner without letting a bad mirror fail the job: apt is never stopped for being slow, only for being stuck — its download folders are watched and it is stopped and retried when they stop growing, each retry moves the used mirror to the back of the list, and what a try downloaded stays in apt's cache. The same file in every OxiGuitar repository.",
       "tags": [
-        "script"
+        "ci",
+        "shell",
+        "apt",
+        "infrastructure"
       ],
-      "complexity": "simple",
-      "filePath": "scripts/apt-install.sh"
-    },
-    {
-      "id": "file:scripts/check-dco.sh",
-      "type": "script",
-      "name": "check-dco.sh",
-      "summary": "DCO sign-off checker",
-      "tags": [
-        "script"
-      ],
-      "complexity": "simple",
-      "filePath": "scripts/check-dco.sh"
+      "complexity": "moderate"
     },
     {
       "id": "file:scripts/test-all.py",
-      "type": "script",
-      "name": "test-all.py",
-      "summary": "Test runner",
-      "tags": [
-        "script"
-      ],
-      "complexity": "simple",
-      "filePath": "scripts/test-all.py"
-    },
-    {
-      "id": "file:src/lib.rs",
       "type": "file",
-      "name": "lib.rs",
-      "summary": "wav lib.rs",
+      "name": "test-all.py",
+      "filePath": "scripts/test-all.py",
+      "summary": "Runs every test of the repository with one command, on your own corpus: cargo test over the whole workspace with a progress bar, the plugin against the newest release of OxiGuitar (fetched into a shared cache, built, checked with oxiguitar-plugin-test, and corpus files converted through oxiguitar-cli), the extra stages tests/suite.json names, and a check that every feature on the manual's Features page has a test. Writes summary.md, test-all.log and corpus-*.json to target/test-all/<time>/; exit 0 passed, 1 failed, 2 could not start. The same file in every OxiGuitar repository.",
       "tags": [
-        "rust"
+        "testing",
+        "python",
+        "ci",
+        "corpus"
       ],
-      "complexity": "moderate",
-      "filePath": "src/lib.rs"
+      "complexity": "complex",
+      "languageNotes": "Python 3.8+, standard library only; long-running commands are streamed line by line into the log while a progress bar redraws on the terminal."
     },
     {
       "id": "file:src/choices.rs",
-      "type": "file",
       "name": "choices.rs",
-      "summary": "wav choices.rs",
+      "type": "file",
+      "filePath": "src/choices.rs",
+      "summary": "Each format's own choices, as its options dialog shows them and the plugin's settings keep them: one object per format — {\"wav\": {\"depth\": \"24\", \"rate\": \"48000\"}, \"mp3\": {...}} — each choice by its key. What the settings don't name, or name wrongly (a value of the wrong kind, a key the format doesn't offer), is the choice's default. The Kind enum (the four formats, in the dialog's order), the Field descriptors (six private constants: WAV_DEPTH, FLAC_DEPTH, RATE, MP3_RATE, MP3_QUALITY, OPUS_BITRATE) and the Picks bundle live here.",
       "tags": [
-        "rust"
+        "rust",
+        "choices",
+        "settings",
+        "options"
       ],
-      "complexity": "moderate",
-      "filePath": "src/choices.rs"
+      "complexity": "moderate"
     },
     {
       "id": "file:src/flac.rs",
-      "type": "file",
       "name": "flac.rs",
-      "summary": "wav flac.rs",
+      "type": "file",
+      "filePath": "src/flac.rs",
+      "summary": "FLAC through rusty_flac (Apache-2.0), 16 or 24 bits at 44.1 or 48 kHz, at its default compression level. The stream starts with a STREAMINFO whose totals are unknown (zero, as the format allows); each piece of sound becomes the frames it completes, and at the end the last, shorter frame comes out with the real STREAMINFO (total samples, MD5, frame sizes), as long as the first, which OxiGuitar writes over the start. The module notes why flacenc, the older crate, isn't used: its 24-bit encoder overflowed on loud plucked notes.",
       "tags": [
-        "rust"
+        "rust",
+        "flac",
+        "encoder",
+        "lossless"
       ],
-      "complexity": "moderate",
-      "filePath": "src/flac.rs"
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib.rs",
+      "name": "lib.rs",
+      "type": "file",
+      "filePath": "src/lib.rs",
+      "summary": "The crate root of OxiGuitar's audio export plugin (M4 slice 7, PLAY-7; mateusrdp/oxiguitar#313): the formats of File → Export Audio…. OxiGuitar renders the score and hands the sound over in pieces; this plugin encodes it and OxiGuitar writes the bytes to the file. It declares the six modules (choices, flac, mp3, opus, pcm, wav), the private Encoding enum that dispatches the four pure-Rust encoders, the Exporter (one format's AudioExporter), the Options (a format's choices as the export dialog's view, a draft OK keeps and Cancel forgets) and the ExportPlugin itself, registered with export_plugin!. It was the WAV plugin (oxiguitar.wav) until 0.1.2.",
+      "tags": [
+        "rust",
+        "plugin",
+        "export",
+        "crate-root",
+        "tested"
+      ],
+      "complexity": "moderate"
     },
     {
       "id": "file:src/mp3.rs",
-      "type": "file",
       "name": "mp3.rs",
-      "summary": "wav mp3.rs",
+      "type": "file",
+      "filePath": "src/mp3.rs",
+      "summary": "MP3 through rusty_mp3 (Apache-2.0): MPEG-1 Layer III, stereo, at a variable bitrate by LAME's V numbers or a constant one, at 44.1 or 48 kHz. The first frame is a LAME-style Info (constant) or Xing (variable) tag whose counts are known only at the end: the encoder completes it then, as long as the first, and OxiGuitar writes it over the start, so players that read it play exactly the song's length (gapless) and seek right.",
       "tags": [
-        "rust"
+        "rust",
+        "mp3",
+        "encoder",
+        "lossy",
+        "gapless"
       ],
-      "complexity": "moderate",
-      "filePath": "src/mp3.rs"
+      "complexity": "simple"
     },
     {
       "id": "file:src/opus.rs",
-      "type": "file",
       "name": "opus.rs",
-      "summary": "wav opus.rs",
+      "type": "file",
+      "filePath": "src/opus.rs",
+      "summary": "Opus in Ogg (RFC 7845) through opus-pure (BSD-3-Clause), stereo at 48 kHz — the rate Opus always decodes to — as music (CELT) at the bitrate picked. The stream's pages come out as the packets fill them. The encoder's lookahead is the header's pre-skip; at the end the last packet's granule is cut back (the end trim of RFC 7845 §4.4) so players play exactly the song's length.",
       "tags": [
-        "rust"
+        "rust",
+        "opus",
+        "ogg",
+        "encoder",
+        "gapless"
       ],
-      "complexity": "moderate",
-      "filePath": "src/opus.rs"
+      "complexity": "moderate"
     },
     {
       "id": "file:src/pcm.rs",
-      "type": "file",
       "name": "pcm.rs",
-      "summary": "wav pcm.rs",
+      "type": "file",
+      "filePath": "src/pcm.rs",
+      "summary": "Samples as integers, shared by the WAV and FLAC encoders: 16 bits get triangular dither of one step, so quiet passages fade into noise rather than into steps; 24 bits are rounded. Both are clipped at full scale. The dither's generator is a fixed xorshift, the same for every export, so a file comes out the same twice.",
       "tags": [
-        "rust"
+        "rust",
+        "pcm",
+        "dither",
+        "quantization"
       ],
-      "complexity": "simple",
-      "filePath": "src/pcm.rs"
+      "complexity": "simple"
     },
     {
       "id": "file:src/wav.rs",
-      "type": "file",
       "name": "wav.rs",
-      "summary": "wav wav.rs",
+      "type": "file",
+      "filePath": "src/wav.rs",
+      "summary": "WAV, the project's own encoder: 16- or 24-bit integers or 32-bit float, at 44.1 or 48 kHz. The header names the length, so the one written first has zero there and OxiGuitar writes the one handed back at the end over it. A WAV file holds at most 4 GiB of sound (its sizes are 32 bits — about 3 h 40 min at 24 bits and 48 kHz); past it the export fails, saying so. 16-bit samples go through the pcm Quantizer's dither.",
       "tags": [
-        "rust"
+        "rust",
+        "wav",
+        "encoder",
+        "pcm"
       ],
-      "complexity": "moderate",
-      "filePath": "src/wav.rs"
+      "complexity": "moderate"
     },
     {
       "id": "file:tests/contract.rs",
-      "type": "file",
       "name": "contract.rs",
-      "summary": "wav contract.rs",
+      "type": "file",
+      "filePath": "tests/contract.rs",
+      "summary": "The contract suite: builds this crate as an .oxp file (oxiguitar_plugin_test::build — target/oxp/export.oxp) and checks it through OxiGuitar's own plugin host, as the app would load it (oxiguitar_plugin_test::check). cargo test runs it with the rest; test-all.py runs the same contract against the newest OxiGuitar release.",
       "tags": [
-        "rust"
+        "rust",
+        "test",
+        "contract",
+        "oxp"
       ],
-      "complexity": "simple",
-      "filePath": "tests/contract.rs"
+      "complexity": "simple"
     },
     {
       "id": "file:ui/export.slint",
-      "type": "file",
       "name": "export.slint",
-      "summary": "wav export.slint",
+      "type": "file",
+      "filePath": "ui/export.slint",
+      "summary": "A format's options in File → Export Audio… (plugin interface 1.16): one component, FormatOptions, for the four formats — a ComboBox per option (the Field struct: label, options, picked) then the format's note. The plugin sets every property (src/lib.rs, Options::properties) and hears each pick through the chosen(int, int) callback; the test the_slint_file_has_what_the_options_set_and_hear compiles it and checks it has what the options set and hear.",
       "tags": [
         "slint",
+        "ui",
+        "dialog",
+        "options"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "function",
+      "name": "rotate_mirrors",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        95,
+        124
+      ],
+      "summary": "Moves the mirror with the best priority to the back of /etc/apt/apt-mirrors.txt and renumbers the list, so the next try fetches from a different mirror; mirrors without a priority count as last, as apt does.",
+      "tags": [
+        "apt",
+        "mirrors",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/apt-install.sh:watched_apt",
+      "type": "function",
+      "name": "watched_apt",
+      "filePath": "scripts/apt-install.sh",
+      "lineRange": [
+        66,
+        91
+      ],
+      "summary": "Runs apt-get in the background while watching the bytes in its download folders: returns apt's status when it finishes, or 124 after killing it when nothing has downloaded for STALL seconds (default 120).",
+      "tags": [
+        "apt",
+        "watchdog",
+        "ci"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:build_plugin_files",
+      "type": "function",
+      "name": "build_plugin_files",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        773,
+        799
+      ],
+      "summary": "Builds this repository's plugins as .oxp files for this system (or the bare library for an older core that reads it), packing each with pack_plugin.",
+      "tags": [
+        "build",
+        "plugin",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:cache_dir",
+      "type": "function",
+      "name": "cache_dir",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        686,
+        697
+      ],
+      "summary": "Where fetched releases of the core are kept between runs, shared by every OxiGuitar repository on the machine (~/.cache/oxiguitar-test-all, the macOS and Windows cache folders, or OXIGUITAR_TEST_CACHE).",
+      "tags": [
+        "cache",
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "function",
+      "name": "cargo_with_progress",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        668,
+        683
+      ],
+      "summary": "Runs a cargo command with --message-format=json-render-diagnostics, counting compiler-artifact messages to drive a progress bar.",
+      "tags": [
+        "cargo",
+        "progress-bar",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:check_features",
+      "type": "function",
+      "name": "check_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        589,
+        619
+      ],
+      "summary": "Checks every feature on the Features page names at least one test and every test it names exists; tokens may be system-qualified (linux:...) or name a stage:, and tests for other systems are listed separately, not as problems.",
+      "tags": [
+        "features",
+        "validation",
+        "testing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:corpus_through_core",
+      "type": "function",
+      "name": "corpus_through_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        880,
+        971
+      ],
+      "summary": "The big corpus stage: every corpus file through the newest core's oxiguitar-cli in a scratch OXIGUITAR_HOME — detected, read with info, then converted to each of our formats and read back twice more, the third trip changing nothing the second wrote; writes corpus-through-core.json with a failure per file (size, SHA-256, last error lines).",
+      "tags": [
+        "corpus",
+        "conversion",
+        "testing",
+        "cli"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:describe_corpus",
+      "type": "function",
+      "name": "describe_corpus",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        262,
+        280
+      ],
+      "summary": "Walks the corpus folder recursively and logs every file's path, size and SHA-256 (skipping hashes above 64 MB), returning totals by extension for the summary.",
+      "tags": [
+        "corpus",
+        "hashing",
+        "reporting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:env_info",
+      "type": "function",
+      "name": "env_info",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        977,
+        1013
+      ],
+      "summary": "The environment block of the summary: runner version, repository, date, system, python, rustc, cargo, git commit, branch and dirty state, options, set OXIGUITAR_* variables, and corpus totals.",
+      "tags": [
+        "reporting",
+        "environment",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:fetch_readers",
+      "type": "function",
+      "name": "fetch_readers",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        863,
+        877
+      ],
+      "summary": "Downloads the newest releases of other format plugins through the core release's own scripts/released-plugins.sh, so files of their formats can be written in ours.",
+      "tags": [
+        "readers",
+        "download",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:info_text",
+      "type": "function",
+      "name": "info_text",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        830,
+        848
+      ],
+      "summary": "oxiguitar-cli info --bars on a score file: the score's structure bar by bar, with the file's own name replaced by FILE and the import log left out, so two readings of the same file compare equal.",
+      "tags": [
+        "cli",
+        "comparison",
+        "corpus"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:latest_core_tag",
+      "type": "function",
+      "name": "latest_core_tag",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        629,
+        651
+      ],
+      "summary": "The tag of the newest published release of OxiGuitar (pre-releases count, until v1.0): GitHub's releases API first, falling back to git ls-remote when the API does not answer.",
+      "tags": [
+        "github",
+        "releases",
+        "network"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1159,
+        1385
+      ],
+      "summary": "The entry point: parses options, loads suite.json, sets up the corpus and environment, skips everything for a plugin of another system, then runs the setup steps, the cargo build, list and run, the plugin stages (core, plugin files, contract, corpus through the core), suite.json's extra stages, the features-page check, and writes the summary; returns 0 passed, 1 failed, 2 could not start.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "testing"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/test-all.py:pack_plugin",
+      "type": "function",
+      "name": "pack_plugin",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        749,
+        770
+      ],
+      "summary": "Writes a plugin .oxp file: an uncompressed ustar tar of the manifest as manifest.json, the built library as plugin.so, plugin.dll or plugin.dylib, then the ui and assets folders in name order — the file format OxiGuitar 0.23 and later read.",
+      "tags": [
+        "packaging",
+        "tar",
+        "oxp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:parse_features",
+      "type": "function",
+      "name": "parse_features",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        558,
+        579
+      ],
+      "summary": "Reads the manual's Features page tables into (feature, [test ids]) rows, taking the test names from the Tests column's backticked tokens.",
+      "tags": [
+        "features",
+        "parsing",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:plugin_names",
+      "type": "function",
+      "name": "plugin_names",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        851,
+        860
+      ],
+      "summary": "The names this repository's plugin manifests give (what oxiguitar-cli detect prints), read from each manifest.",
+      "tags": [
+        "plugin",
+        "manifest",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:prepare_core",
+      "type": "function",
+      "name": "prepare_core",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        700,
+        735
+      ],
+      "summary": "A checkout of the core — the newest release into the shared cache, or the --core DIR the user gives — with oxiguitar-cli and oxiguitar-plugin-test built; returns None with a note when it cannot be had (no network, or the core does not build here).",
+      "tags": [
+        "core",
+        "build",
+        "cache"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_capture",
+      "type": "function",
+      "name": "run_capture",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        151,
+        164
+      ],
+      "summary": "Runs a short command and returns (exit status, output), never raising: 127 when the program is not found, 124 on timeout, 126 on other OS errors. Resolves the program along PATH first, so Windows does not pick up System32's bash before Git's.",
+      "tags": [
+        "subprocess",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_contract",
+      "type": "function",
+      "name": "run_contract",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        802,
+        827
+      ],
+      "summary": "Runs the newest core's oxiguitar-plugin-test checker on each built plugin file, with the plugins they need beside them (--with), collecting FAIL lines; skipped when the checker cannot load them.",
+      "tags": [
+        "contract",
+        "testing",
+        "plugin"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_setup",
+      "type": "function",
+      "name": "run_setup",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        523,
+        549
+      ],
+      "summary": "Runs a setup step from suite.json before the build: fetches or builds something the tests need, and with env_from_stdout turns the step's last printed line into an environment variable for everything after it.",
+      "tags": [
+        "testing",
+        "setup",
+        "suite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:run_stage",
+      "type": "function",
+      "name": "run_stage",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        475,
+        520
+      ],
+      "summary": "Runs one command from suite.json's stages: skipped when it is for another system, needs a missing tool, or its ready check fails; an advisory stage (a speed budget) that fails is reported but does not fail the run.",
+      "tags": [
+        "testing",
+        "stages",
+        "suite"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/test-all.py:stream",
+      "type": "function",
+      "name": "stream",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        167,
+        183
+      ],
+      "summary": "Runs a long command, sending every output line to the log and to a callback as it arrives, and returns its exit status (127 when the program is missing).",
+      "tags": [
+        "subprocess",
+        "streaming",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:tail",
+      "type": "function",
+      "name": "tail",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1027,
+        1044
+      ],
+      "summary": "The lines worth reading of a failure: backtraces left out (they are in the log), head and tail kept when there are too many.",
+      "tags": [
+        "reporting",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:this_os",
+      "type": "function",
+      "name": "this_os",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        209,
+        218
+      ],
+      "summary": "The OS the tests are built for and run on — linux, macos or windows — read from the Rust host triple, falling back to platform.system().",
+      "tags": [
+        "platform",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/test-all.py:write_summary",
+      "type": "function",
+      "name": "write_summary",
+      "filePath": "scripts/test-all.py",
+      "lineRange": [
+        1047,
+        1153
+      ],
+      "summary": "Writes target/test-all/<time>/summary.md: the result line, environment table, stage table, failure details, contract failures, per-corpus-test tables with failing files and their hashes, the features-page check, and the 'Reporting a problem' steps; returns whether everything passed.",
+      "tags": [
+        "reporting",
+        "summary",
+        "documentation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/choices.rs:fields",
+      "name": "fields",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        56,
+        63
+      ],
+      "summary": "Kind::fields — the format's choices in the dialog's order: Wav and Flac take their depth field plus RATE; Mp3 takes MP3_QUALITY then MP3_RATE; Opus takes only OPUS_BITRATE (always 48 kHz).",
+      "tags": [
+        "rust",
+        "choices",
+        "dialog",
+        "fields"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:get",
+      "name": "get",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        201,
+        206
+      ],
+      "summary": "Picks::get — the option key picked for the choice `key`, or \"\" when the format has no such pick (Encoding::start relies on this for the depth and quality picks).",
+      "tags": [
+        "rust",
+        "choices",
+        "lookup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:id",
+      "name": "id",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        29,
+        36
+      ],
+      "summary": "Kind::id — the exporter's id in the manifest (\"wav\", \"flac\", \"mp3\", \"opus\"), which is also the format's object key in the plugin's settings.",
+      "tags": [
+        "rust",
+        "choices",
+        "manifest",
+        "identity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:key",
+      "name": "key",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        179,
+        181
+      ],
+      "summary": "key — the option key `field` has in the settings object: the options list indexed by picked().",
+      "tags": [
+        "rust",
+        "choices",
+        "settings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:note",
+      "name": "note",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        66,
+        75
+      ],
+      "summary": "Kind::note — what the dialog says under the choices: WAV \"Uncompressed: every program and player opens it. At most 4 GB a file.\", FLAC \"Lossless: the same sound as WAV in about half the space.\", MP3 \"Lossy and small: plays everywhere.\", Opus \"Lossy and smaller than MP3 at the same quality; always at 48 kHz…\".",
+      "tags": [
+        "rust",
+        "choices",
+        "dialog",
+        "text"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:object",
+      "name": "object",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        161,
+        167
+      ],
+      "summary": "object — the format's object in the plugin's settings (settings[kind.id()] as an object), or an empty one when the settings hold nothing for the format.",
+      "tags": [
+        "rust",
+        "settings",
+        "choices"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:of",
+      "name": "of",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        49,
+        53
+      ],
+      "summary": "Kind::of — the format of the exporter id or of the options dialog id, or None when the id is neither (the tests check \"ogg\" resolves to nothing).",
+      "tags": [
+        "rust",
+        "choices",
+        "lookup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:options",
+      "name": "options",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        39,
+        46
+      ],
+      "summary": "Kind::options — the id of the format's options dialog in the manifest (\"wav-options\" and friends), the view name the export dialog shows under the format list.",
+      "tags": [
+        "rust",
+        "choices",
+        "manifest",
+        "view"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:picked",
+      "name": "picked",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        170,
+        176
+      ],
+      "summary": "picked — the option index `field` has in the settings object: the position of the saved key among the field's options, or the field's default when nothing is saved or the key is unknown.",
+      "tags": [
+        "rust",
+        "choices",
+        "settings",
+        "default"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:picks",
+      "name": "picks",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        185,
+        193
+      ],
+      "summary": "picks — the picks of `kind` in the plugin's settings, each choice's key by the choice's key: the format's object, then one (field.key, key) pair per field. This is what Encoding::start reads to build an export.",
+      "tags": [
+        "rust",
+        "choices",
+        "settings",
+        "export"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/choices.rs:rate",
+      "name": "rate",
+      "type": "function",
+      "filePath": "src/choices.rs",
+      "lineRange": [
+        210,
+        212
+      ],
+      "summary": "Picks::rate — the rate picked, in frames a second: the \"rate\" pick parsed as u32, 48 kHz when the format has no choice of rate (Opus) or the value is unusable.",
+      "tags": [
+        "rust",
+        "choices",
+        "rate",
+        "audio"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/flac.rs:finish",
+      "name": "finish",
+      "type": "function",
+      "filePath": "src/flac.rs",
+      "lineRange": [
+        71,
+        77
+      ],
+      "summary": "Flac::finish — the last (shorter) frames, and the stream's header with its real totals (total samples, MD5, frame sizes), as long as the placeholder written at the start so OxiGuitar can write it over.",
+      "tags": [
+        "rust",
+        "flac",
+        "encoder",
+        "finalize"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/flac.rs:samples",
+      "name": "samples",
+      "type": "function",
+      "filePath": "src/flac.rs",
+      "lineRange": [
+        57,
+        68
+      ],
+      "summary": "Flac::samples — the frames the interleaved stereo frames complete: quantizes each sample through the pcm Quantizer into the reused int buffer, pushes them interleaved to rusty_flac, and returns the frames it has ready (the ones it would write for the whole stream at once).",
+      "tags": [
+        "rust",
+        "flac",
+        "encoding",
+        "quantization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/flac.rs:start",
+      "name": "start",
+      "type": "function",
+      "filePath": "src/flac.rs",
+      "lineRange": [
+        43,
+        54
+      ],
+      "summary": "Flac::start — starts an encoder at `bits` (16 or 24) and `rate`, stereo; the stream's header comes first: the STREAMINFO placeholder with the totals still zero, as the format allows.",
+      "tags": [
+        "rust",
+        "flac",
+        "encoder",
+        "start"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib.rs:audio_exporter",
+      "name": "audio_exporter",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        257,
+        263
+      ],
+      "summary": "ExportPlugin::audio_exporter — the Plugin impl's lookup: finds the Kind whose id matches (the manifest's exporter id), then the Exporter of that kind, as &dyn AudioExporter; None for an unknown id.",
+      "tags": [
+        "rust",
+        "plugin",
+        "exporter",
+        "lookup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib.rs:callback",
+      "name": "callback",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        287,
+        299
+      ],
+      "summary": "ExportPlugin::callback (the Ui impl) — the options views' only callback is \"chosen(int, int)\": parses the field and option indices from the args (index(), whole numbers from 0), records the pick with Options::choose, then re-sends the view's properties so the dialog shows the new pick. Unknown views, other callbacks and malformed args are ignored.",
+      "tags": [
+        "rust",
+        "ui",
+        "callback",
+        "dialog"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib.rs:choose",
+      "name": "choose",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        190,
+        208
+      ],
+      "summary": "Options::choose — the user picked the option `option` of the field `field`: validates both indices (Error::not_found for the field, Failed for the choice), inserts the option's key into the format's object of the current settings, and stores the whole settings map as the draft. Nothing is written to the host's settings until the dialog closes with OK.",
+      "tags": [
+        "rust",
+        "options",
+        "draft",
+        "callback"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib.rs:closed",
+      "name": "closed",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        211,
+        217
+      ],
+      "summary": "Options::closed — OK writes the picks, if any were made: takes the draft and, when accepted, hands it to host.set_settings; Cancel (or no picks) forgets the draft. ExportPlugin::closed (the Ui impl) delegates here for the view the dialog closed.",
+      "tags": [
+        "rust",
+        "options",
+        "dialog",
+        "settings"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib.rs:finish",
+      "name": "finish",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        83,
+        94
+      ],
+      "summary": "Encoding::finish — the file's last bytes and what to write over its start, as an ExportEnd. WAV adds nothing at the end and rewrites its header; FLAC returns the stream tail plus the filled-in stream info header; MP3's finish returns both data and the Xing/LAME start patch; Opus returns only data (its header is complete from the start). Exporter::finish (the AudioExporter impl) takes the encoding, returns ExportEnd::default() when the export was cancelled, and otherwise delegates here.",
+      "tags": [
+        "rust",
+        "export",
+        "encoder",
+        "finalize"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib.rs:properties",
+      "name": "properties",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        158,
+        187
+      ],
+      "summary": "Options::properties — the view's properties: one Struct per field of the format (label, the options' titles as a List, and the picked index from choices::picked over the current settings object), then the format's note as a String. This is what the dialog's FormatOptions component receives through host.set_view.",
+      "tags": [
+        "rust",
+        "options",
+        "view",
         "ui"
       ],
-      "complexity": "simple",
-      "filePath": "ui/export.slint"
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib.rs:samples",
+      "name": "samples",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        73,
+        80
+      ],
+      "summary": "Encoding::samples — encodes a piece of interleaved stereo f32 frames by dispatching to the active encoder's samples (Wav, Flac, Mp3 or Opus).",
+      "tags": [
+        "rust",
+        "export",
+        "encoding",
+        "dispatch"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib.rs:shown",
+      "name": "shown",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        280,
+        285
+      ],
+      "summary": "ExportPlugin::shown (the Ui impl) — when one of the format options' views is shown (the export dialog picks a format), pushes that Options' properties to the host with host.set_view, so the dialog draws the current picks; an unknown view is ignored.",
+      "tags": [
+        "rust",
+        "ui",
+        "view",
+        "dialog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib.rs:start",
+      "name": "start",
+      "type": "function",
+      "filePath": "src/lib.rs",
+      "lineRange": [
+        47,
+        71
+      ],
+      "summary": "Encoding::start — starts an export of `kind` with the picks the settings hold (choices::picks): the rate to render at and the file's first bytes. Wav takes Depth::of(picks' depth) and its header; Flac 16 or 24 bits and the stream header; Mp3 the quality pick, no header; Opus parses the bitrate pick (160 kbps default) and always renders at opus::RATE (48 kHz). Returns (Encoding, rate, first bytes). Plugin::start (the Plugin impl) is the delegating entry that builds the plugin's exporters and options instead.",
+      "tags": [
+        "rust",
+        "export",
+        "encoder",
+        "factory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/mp3.rs:config",
+      "name": "config",
+      "type": "function",
+      "filePath": "src/mp3.rs",
+      "lineRange": [
+        37,
+        48
+      ],
+      "summary": "config — the encoder's settings for the quality key (choices): \"v0\", \"v2\" or \"v4\" become a variable bitrate (vbr_quality from rusty_mp3's vbr_quality_index, bitrate 0); anything else is a constant bitrate in kbps, 192 when the key is not a number.",
+      "tags": [
+        "rust",
+        "mp3",
+        "config",
+        "bitrate"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/mp3.rs:drain",
+      "name": "drain",
+      "type": "function",
+      "filePath": "src/mp3.rs",
+      "lineRange": [
+        60,
+        69
+      ],
+      "summary": "Mp3::drain (private) — every frame the encoder has ready: loops next_packet() appending frames until the encoder says Again or Eof (both end the drain normally); any other error becomes a \"the MP3 encoder failed\" Error.",
+      "tags": [
+        "rust",
+        "mp3",
+        "encoder",
+        "streaming"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/mp3.rs:finish",
+      "name": "finish",
+      "type": "function",
+      "filePath": "src/mp3.rs",
+      "lineRange": [
+        80,
+        84
+      ],
+      "summary": "Mp3::finish — finishes the encoder, drains the last frames, and returns them with the completed LAME Info/Xing tag frame (when the encoder has one) for OxiGuitar to write over the first frame — the gapless patch. Encoding::finish passes this through as (data, start).",
+      "tags": [
+        "rust",
+        "mp3",
+        "encoder",
+        "gapless",
+        "finalize"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/mp3.rs:samples",
+      "name": "samples",
+      "type": "function",
+      "filePath": "src/mp3.rs",
+      "lineRange": [
+        72,
+        77
+      ],
+      "summary": "Mp3::samples — pushes the interleaved stereo frames (stereo, at the rate) into the encoder and returns every frame it has ready (drain).",
+      "tags": [
+        "rust",
+        "mp3",
+        "encoding",
+        "streaming"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/mp3.rs:start",
+      "name": "start",
+      "type": "function",
+      "filePath": "src/mp3.rs",
+      "lineRange": [
+        52,
+        57
+      ],
+      "summary": "Mp3::start — starts an encoder at the quality key and rate; the frames, the tag first, come with the sound (Encoding::start passes an empty first-bytes list for MP3).",
+      "tags": [
+        "rust",
+        "mp3",
+        "encoder",
+        "start"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/opus.rs:encode",
+      "name": "encode",
+      "type": "function",
+      "filePath": "src/opus.rs",
+      "lineRange": [
+        75,
+        84
+      ],
+      "summary": "Opus::encode (private) — encodes the first packet's worth of pending samples (FRAME*2 interleaved = 20 ms), drains them from pending, and writes the packet into the Ogg stream with its granule advancing by `duration` frames.",
+      "tags": [
+        "rust",
+        "opus",
+        "encoding",
+        "ogg"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/opus.rs:finish",
+      "name": "finish",
+      "type": "function",
+      "filePath": "src/opus.rs",
+      "lineRange": [
+        102,
+        116
+      ],
+      "summary": "Opus::finish — the last pages: the encoder runs pre_skip frames behind, so feeds that much silence (making up a whole packet), encodes until one packet remains, then cuts the last packet's granule back to the song's end (pre_skip + frames, minus the granule already reached, capped at one frame — the RFC 7845 §4.4 end trim) and finishes the Ogg stream. The test checks the last page's granule equals pre-skip plus the song.",
+      "tags": [
+        "rust",
+        "opus",
+        "encoder",
+        "gapless",
+        "finalize"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/opus.rs:samples",
+      "name": "samples",
+      "type": "function",
+      "filePath": "src/opus.rs",
+      "lineRange": [
+        87,
+        98
+      ],
+      "summary": "Opus::samples — counts the frames handed over, appends the interleaved frames to pending, encodes whole packets (20 ms each) until less than one remains, and returns the Ogg pages the writer has completed (taking the buffer out).",
+      "tags": [
+        "rust",
+        "opus",
+        "encoding",
+        "streaming"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/opus.rs:start",
+      "name": "start",
+      "type": "function",
+      "filePath": "src/opus.rs",
+      "lineRange": [
+        50,
+        71
+      ],
+      "summary": "Opus::start — starts an encoder at `kbps` (bitrate_bps = kbps*1000, 160 kbps when that doesn't fit), stereo at RATE (48 kHz), Application::Audio, Signal::Music and Vbr rate control (\"a file wants bits where the music needs them\"). Builds the OpusHead for the encoder, keeps its pre-skip, and returns the stream's first pages (the Ogg header pages) — Encoding::start renders Opus at opus::RATE whatever the picks say.",
+      "tags": [
+        "rust",
+        "opus",
+        "encoder",
+        "start",
+        "ogg"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pcm.rs:new",
+      "name": "new",
+      "type": "function",
+      "filePath": "src/pcm.rs",
+      "lineRange": [
+        19,
+        24
+      ],
+      "summary": "Quantizer::new — for 16 or 24 bits, with the dither generator seeded to 0x9E3779B9 so every export dithers the same way.",
+      "tags": [
+        "rust",
+        "pcm",
+        "quantizer",
+        "constructor"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/pcm.rs:next",
+      "name": "next",
+      "type": "function",
+      "filePath": "src/pcm.rs",
+      "lineRange": [
+        26,
+        33
+      ],
+      "summary": "Quantizer::next (private) — one xorshift32 step (<<13, >>17, <<5), returned as f32 in [0, 1]: the dither's noise source, deterministic per export.",
+      "tags": [
+        "rust",
+        "pcm",
+        "dither",
+        "random"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/pcm.rs:sample",
+      "name": "sample",
+      "type": "function",
+      "filePath": "src/pcm.rs",
+      "lineRange": [
+        36,
+        43
+      ],
+      "summary": "Quantizer::sample — `v` as an integer sample: at 16 bits, v*32767 plus triangular dither (next() minus next(), one step wide), rounded and clamped to [-32768, 32767]; at 24 bits, v clamped to ±1 times 8388607, rounded. The test checks full scale, clipping and that the dithered values stay within one step of the exact rounding.",
+      "tags": [
+        "rust",
+        "pcm",
+        "quantization",
+        "dither"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/wav.rs:bytes",
+      "name": "bytes",
+      "type": "function",
+      "filePath": "src/wav.rs",
+      "lineRange": [
+        37,
+        43
+      ],
+      "summary": "Depth::bytes — bytes a sample: 2 for 16-bit, 3 for 24-bit, 4 for float.",
+      "tags": [
+        "rust",
+        "wav",
+        "depth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/wav.rs:finish",
+      "name": "finish",
+      "type": "function",
+      "filePath": "src/wav.rs",
+      "lineRange": [
+        129,
+        131
+      ],
+      "summary": "Wav::finish — the header with the real length, for OxiGuitar to write over the first (same size as the one written at the start).",
+      "tags": [
+        "rust",
+        "wav",
+        "header",
+        "finalize"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/wav.rs:header",
+      "name": "header",
+      "type": "function",
+      "filePath": "src/wav.rs",
+      "lineRange": [
+        49,
+        76
+      ],
+      "summary": "header — a WAV header for `frames` stereo frames: 44 bytes for integers, 58 for float (an 18-byte format chunk — format code 3, IEEE float — and a 12-byte `fact` chunk, as the format asks for samples that aren't integers). Builds the RIFF/WAVE bytes little-endian: fmt with rate, byte rate, block align and bits; then data with the byte count. The tests check every field of both variants.",
+      "tags": [
+        "rust",
+        "wav",
+        "header",
+        "riff"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/wav.rs:of",
+      "name": "of",
+      "type": "function",
+      "filePath": "src/wav.rs",
+      "lineRange": [
+        28,
+        34
+      ],
+      "summary": "Depth::of — the depth the option key names (choices): \"16\" is Sixteen, \"32f\" is Float, anything else is TwentyFour (the recommended default).",
+      "tags": [
+        "rust",
+        "wav",
+        "depth",
+        "choices"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/wav.rs:samples",
+      "name": "samples",
+      "type": "function",
+      "filePath": "src/wav.rs",
+      "lineRange": [
+        104,
+        126
+      ],
+      "summary": "Wav::samples — the bytes of interleaved stereo frames: first checks the 4 GiB limit (frames so far plus these, times the block size, against MOST — u32::MAX minus 64 — failing with \"a WAV file holds at most 4 GB of sound: export fewer bars, or as FLAC\"), then converts each sample: 16-bit through the dithering quantizer as i16, 24-bit as three little-endian bytes, float written as it is.",
+      "tags": [
+        "rust",
+        "wav",
+        "encoding",
+        "quantization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/wav.rs:start",
+      "name": "start",
+      "type": "function",
+      "filePath": "src/wav.rs",
+      "lineRange": [
+        93,
+        101
+      ],
+      "summary": "Wav::start — starts an export at the given depth and rate; the header comes first, with zero frames (its length is written over at the end). The Quantizer is 16-bit for Depth::Sixteen, 24-bit otherwise.",
+      "tags": [
+        "rust",
+        "wav",
+        "encoder",
+        "start"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
     {
-      "source": "file:.github/workflows/ci.yml",
-      "target": "file:.github/workflows/docs.yml",
-      "type": "related",
-      "direction": "bidirectional",
-      "weight": 0.5
-    },
-    {
-      "source": "file:.github/workflows/publish.yml",
-      "target": "file:.github/workflows/release.yml",
-      "type": "related",
-      "direction": "bidirectional",
-      "weight": 0.5
-    },
-    {
-      "source": "file:build-oxp.sh",
-      "target": "file:Cargo.toml",
-      "type": "uses",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:deny.toml",
-      "target": "file:Cargo.toml",
-      "type": "validates",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:manifest.json",
-      "target": "file:Cargo.toml",
-      "type": "references",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/README.md",
-      "type": "links_to",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/features.md",
-      "type": "links_to",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/install.md",
-      "type": "links_to",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/usage.md",
-      "type": "links_to",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/architecture.md",
-      "type": "links_to",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:docs/manual/src/SUMMARY.md",
-      "target": "file:docs/manual/src/testing.md",
-      "type": "links_to",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:docs/manual/src/architecture.md",
-      "target": "file:docs/manual/src/features.md",
-      "type": "references",
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/apt-install.sh",
+      "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
     },
     {
-      "source": "file:docs/manual/src/usage.md",
-      "target": "file:docs/manual/src/install.md",
-      "type": "references",
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:scripts/test-all.py",
+      "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
     },
     {
-      "source": "file:docs/manual/src/features.md",
-      "target": "file:docs/manual/src/testing.md",
-      "type": "references",
+      "source": "pipeline:.github/workflows/docs.yml",
+      "target": "config:docs/manual/book.toml",
+      "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
     },
     {
-      "source": "file:README.md",
-      "target": "file:docs/manual/src/README.md",
-      "type": "links_to",
+      "source": "pipeline:.github/workflows/release.yml",
+      "target": "file:build-oxp.sh",
+      "type": "depends_on",
       "direction": "forward",
-      "weight": 0.7
+      "weight": 0.6
     },
     {
-      "source": "file:docs/manual/src/testing.md",
-      "target": "file:docs/manual/src/features.md",
+      "source": "config:Cargo.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:clippy.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:deny.toml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:manifest.json",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:manifest.json",
+      "target": "file:ui/export.slint",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:rustfmt.toml",
+      "target": "file:src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:Cargo.toml",
       "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:README.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
       "direction": "forward",
       "weight": 0.5
     },
     {
-      "source": "file:docs/manual/src/contributing.md",
-      "target": "file:docs/manual/src/architecture.md",
+      "source": "document:README.md",
+      "target": "document:CONTRIBUTING.md",
       "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
       "direction": "forward",
       "weight": 0.5
     },
     {
-      "source": "file:docs/manual/src/architecture.md",
-      "target": "file:docs/manual/src/usage.md",
-      "type": "described_in",
+      "source": "document:README.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/README.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/README.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/credits.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/how-it-works.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/install.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/requirements.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/SUMMARY.md",
+      "target": "document:docs/manual/src/use-cases.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/features.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "document:docs/manual/src/testing.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/choices.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/flac.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/lib.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/mp3.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/opus.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/pcm.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:src/wav.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/how-it-works.md",
+      "target": "file:ui/export.slint",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "document:docs/manual/src/features.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/manual/src/testing.md",
+      "target": "file:scripts/test-all.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/manual/src/use-cases.md",
+      "target": "file:ui/export.slint",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tests/suite.json",
+      "target": "file:scripts/test-all.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:rotate_mirrors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/apt-install.sh",
+      "target": "function:scripts/apt-install.sh:watched_apt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Cargo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "class:scripts/test-all.py:Out",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:build_plugin_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cache_dir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:cargo_with_progress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:check_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:corpus_through_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:describe_corpus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:env_info",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:fetch_readers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:info_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:latest_core_tag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:pack_plugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:parse_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:plugin_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:prepare_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_capture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_contract",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:run_stage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:stream",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:tail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:this_os",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/test-all.py",
+      "target": "function:scripts/test-all.py:write_summary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "class:src/choices.rs:Field",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "class:src/choices.rs:Field",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "class:src/choices.rs:Kind",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "class:src/choices.rs:Kind",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "class:src/choices.rs:Picks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "class:src/choices.rs:Picks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:fields",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:fields",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:get",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:get",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:id",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:id",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:key",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:key",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:note",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:note",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:object",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:object",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:of",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:of",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:options",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:options",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:picked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:picked",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:picks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:picks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:rate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/choices.rs",
+      "target": "function:src/choices.rs:rate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "class:src/flac.rs:Flac",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "class:src/flac.rs:Flac",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "file:src/pcm.rs",
+      "type": "imports",
       "direction": "forward",
       "weight": 0.7
     },
     {
-      "source": "file:docs/manual/book.toml",
-      "target": "file:docs/manual/src/SUMMARY.md",
-      "type": "references",
+      "source": "file:src/flac.rs",
+      "target": "function:src/flac.rs:finish",
+      "type": "contains",
       "direction": "forward",
-      "weight": 0.7
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "function:src/flac.rs:finish",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "function:src/flac.rs:samples",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "function:src/flac.rs:samples",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "function:src/flac.rs:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "function:src/flac.rs:start",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:ExportPlugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:ExportPlugin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:Exporter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:Exporter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:Options",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "class:src/lib.rs:Options",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
     },
     {
       "source": "file:src/lib.rs",
       "target": "file:src/choices.rs",
-      "type": "depends-on",
+      "type": "imports",
       "direction": "forward",
-      "weight": 0.8
+      "weight": 0.7
     },
     {
       "source": "file:src/lib.rs",
       "target": "file:src/flac.rs",
-      "type": "depends-on",
+      "type": "imports",
       "direction": "forward",
-      "weight": 0.8
+      "weight": 0.7
     },
     {
       "source": "file:src/lib.rs",
       "target": "file:src/mp3.rs",
-      "type": "depends-on",
+      "type": "imports",
       "direction": "forward",
-      "weight": 0.8
+      "weight": 0.7
     },
     {
       "source": "file:src/lib.rs",
       "target": "file:src/opus.rs",
-      "type": "depends-on",
+      "type": "imports",
       "direction": "forward",
-      "weight": 0.8
+      "weight": 0.7
     },
     {
       "source": "file:src/lib.rs",
       "target": "file:src/pcm.rs",
-      "type": "depends-on",
+      "type": "imports",
       "direction": "forward",
-      "weight": 0.8
+      "weight": 0.7
     },
     {
       "source": "file:src/lib.rs",
       "target": "file:src/wav.rs",
-      "type": "depends-on",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:tests/contract.rs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:audio_exporter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:callback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:choose",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:choose",
+      "type": "exports",
       "direction": "forward",
       "weight": 0.8
     },
     {
       "source": "file:src/lib.rs",
-      "target": "file:tests/contract.rs",
-      "type": "tests",
+      "target": "function:src/lib.rs:closed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:closed",
+      "type": "exports",
       "direction": "forward",
       "weight": 0.8
     },
     {
-      "source": "file:ui/export.slint",
-      "target": "file:src/lib.rs",
-      "type": "depends-on",
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:finish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:properties",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:properties",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:samples",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:shown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "function:src/lib.rs:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "class:src/mp3.rs:Mp3",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "class:src/mp3.rs:Mp3",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:config",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:config",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:drain",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:finish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:finish",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:samples",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:samples",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/mp3.rs",
+      "target": "function:src/mp3.rs:start",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "class:src/opus.rs:Opus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "class:src/opus.rs:Opus",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "function:src/opus.rs:encode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "function:src/opus.rs:finish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "function:src/opus.rs:finish",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "function:src/opus.rs:samples",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "function:src/opus.rs:samples",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "function:src/opus.rs:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/opus.rs",
+      "target": "function:src/opus.rs:start",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pcm.rs",
+      "target": "class:src/pcm.rs:Quantizer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/pcm.rs",
+      "target": "class:src/pcm.rs:Quantizer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pcm.rs",
+      "target": "function:src/pcm.rs:new",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/pcm.rs",
+      "target": "function:src/pcm.rs:new",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pcm.rs",
+      "target": "function:src/pcm.rs:next",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/pcm.rs",
+      "target": "function:src/pcm.rs:sample",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/pcm.rs",
+      "target": "function:src/pcm.rs:sample",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "class:src/wav.rs:Depth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "class:src/wav.rs:Depth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "class:src/wav.rs:Wav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "class:src/wav.rs:Wav",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "file:src/pcm.rs",
+      "type": "imports",
       "direction": "forward",
       "weight": 0.7
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:bytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:bytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:finish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:finish",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:header",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:header",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:of",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:of",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:samples",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:samples",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:start",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
     }
   ],
   "layers": [
     {
-      "name": "CI/CD Pipelines",
-      "nodes": [
-        "file:.github/workflows/ci.yml",
-        "file:.github/workflows/docs.yml",
-        "file:.github/workflows/publish.yml",
-        "file:.github/workflows/release.yml"
-      ],
-      "description": "CI/CD Pipelines layer"
-    },
-    {
-      "name": "Documentation",
-      "nodes": [
-        "file:README.md",
-        "file:CHANGELOG.md",
-        "file:CONTRIBUTING.md",
-        "file:docs/manual/src/SUMMARY.md",
-        "file:docs/manual/src/README.md",
-        "file:docs/manual/src/features.md",
-        "file:docs/manual/src/install.md",
-        "file:docs/manual/src/usage.md",
-        "file:docs/manual/src/architecture.md",
-        "file:docs/manual/src/testing.md",
-        "file:docs/manual/src/credits.md",
-        "file:docs/manual/src/contributing.md",
-        "file:docs/manual/book.toml"
-      ],
-      "description": "Documentation layer"
-    },
-    {
-      "name": "Configuration",
-      "nodes": [
-        "file:Cargo.toml",
-        "file:clippy.toml",
-        "file:deny.toml",
-        "file:rustfmt.toml"
-      ],
-      "description": "Configuration layer"
-    },
-    {
-      "name": "Plugin Source",
-      "nodes": [
-        "file:manifest.json",
-        "file:CLAUDE.md",
-        "file:.github/dependabot.yml",
-        "file:.github/pull_request_template.md",
+      "id": "layer:export-plugin",
+      "name": "Export Plugin",
+      "description": "The plugin itself: the crate root with its four exporters, options and draft semantics, the choices the settings keep, the manifest that names the four exporters and their options views, and the Slint component the export dialog draws.",
+      "nodeIds": [
         "file:src/lib.rs",
         "file:src/choices.rs",
+        "config:manifest.json",
+        "file:ui/export.slint"
+      ]
+    },
+    {
+      "id": "layer:encoders",
+      "name": "Encoders",
+      "description": "The four formats' bytes: WAV in the project's own code (header, 4 GiB limit, dithered 16-bit), FLAC through rusty_flac, MP3 through rusty_mp3 with its gapless LAME tag, Opus in Ogg through opus-pure with its end trim — and the shared pcm Quantizer that turns full-scale samples into dithered integers.",
+      "nodeIds": [
+        "file:src/wav.rs",
         "file:src/flac.rs",
         "file:src/mp3.rs",
         "file:src/opus.rs",
-        "file:src/pcm.rs",
-        "file:src/wav.rs"
-      ],
-      "description": "Plugin Source layer"
+        "file:src/pcm.rs"
+      ]
     },
     {
-      "name": "Scripts",
-      "nodes": [
-        "file:build-oxp.sh",
-        "file:scripts/apt-install.sh",
-        "file:scripts/check-dco.sh",
-        "file:scripts/test-all.py"
-      ],
-      "description": "Scripts layer"
-    },
-    {
-      "name": "Test Infrastructure",
-      "nodes": [
+      "id": "layer:testing",
+      "name": "Testing",
+      "description": "How the repository tests itself: scripts/test-all.py runs everything (Rust tests, the plugin contract against the newest OxiGuitar release, the Features-page check), tests/suite.json tells it what to build, and tests/contract.rs is the contract suite itself.",
+      "nodeIds": [
+        "file:scripts/test-all.py",
+        "config:tests/suite.json",
         "file:tests/contract.rs"
-      ],
-      "description": "Test Infrastructure layer"
+      ]
     },
     {
-      "name": "UI",
-      "nodes": [
-        "file:ui/export.slint"
-      ],
-      "description": "UI layer"
+      "id": "layer:build-and-packaging",
+      "name": "Build and Packaging",
+      "description": "Building and packing the plugin: the Cargo manifest (the SDK by tag, the pure-Rust encoders), the lint and format policies, cargo-deny's licence and security policy, build-oxp.sh which makes export.oxp, and apt-install.sh which installs the build packages.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:clippy.toml",
+        "config:deny.toml",
+        "config:rustfmt.toml",
+        "file:build-oxp.sh",
+        "file:scripts/apt-install.sh"
+      ]
+    },
+    {
+      "id": "layer:ci-and-scripts",
+      "name": "CI and Scripts",
+      "description": "The GitHub Actions workflows — CI (format, lint, tests, licence), Release (test builds and the draft release), Publish (tells the package repositories and winget), Docs (builds and publishes the manual) — and dependabot's weekly updates.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release.yml",
+        "pipeline:.github/workflows/publish.yml",
+        "pipeline:.github/workflows/docs.yml",
+        "config:.github/dependabot.yml"
+      ]
+    },
+    {
+      "id": "layer:project-docs",
+      "name": "Project Docs",
+      "description": "The repository's own documents: the README (what the plugin does, build and test commands, credits, history), the changelog, the contributing rules, the agent's standing rules, and the pull request template.",
+      "nodeIds": [
+        "document:README.md",
+        "document:CHANGELOG.md",
+        "document:CONTRIBUTING.md",
+        "document:CLAUDE.md",
+        "document:.github/pull_request_template.md"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "The mdBook manual, published to GitHub Pages: the overview (digital audio, dither, lossless vs lossy, gapless), how to use it, architecture and strategy, requirements, installing, the features and their tests, testing, and credits.",
+      "nodeIds": [
+        "config:docs/manual/book.toml",
+        "document:docs/manual/src/README.md",
+        "document:docs/manual/src/SUMMARY.md",
+        "document:docs/manual/src/use-cases.md",
+        "document:docs/manual/src/how-it-works.md",
+        "document:docs/manual/src/requirements.md",
+        "document:docs/manual/src/install.md",
+        "document:docs/manual/src/features.md",
+        "document:docs/manual/src/testing.md",
+        "document:docs/manual/src/credits.md"
+      ]
     }
   ],
   "tour": [
     {
-      "title": "Plugin Overview",
-      "nodeId": "file:README.md",
-      "summary": "oxiguitar-wav plugin overview",
-      "layer": "Documentation"
+      "order": 1,
+      "title": "Project Overview",
+      "description": "Start with README.md: oxiguitar-export is OxiGuitar's audio export plugin — File → Export Audio… renders the whole song or the selected bars through every instrument, amp and mixer setting, faster than real time, and writes a WAV, FLAC, MP3 or Opus file. It took the place of the older WAV plugin (oxiguitar.wav, up to version 0.1.2) and needs the MIDI plugin, which makes the sound. The manual's overview explains the digital audio behind the choices: sample rate, bit depth, dither, lossless vs lossy, and gapless playback.",
+      "nodeIds": [
+        "document:README.md",
+        "document:docs/manual/src/README.md"
+      ]
     },
     {
-      "title": "Plugin Entry",
-      "nodeId": "file:src/lib.rs",
-      "summary": "Plugin entry point",
-      "layer": "Plugin Source"
+      "order": 2,
+      "title": "The Plugin",
+      "description": "src/lib.rs is the whole plugin: the ExportPlugin holds one Exporter and one Options per format (Kind::ALL); audio_exporter(id) hands back the format's exporter, and export_plugin! registers it. manifest.json names the four exporters (wav, flac, mp3, opus), their extensions and their options views, points ui at ui/export.slint, and since 0.6.2 names the manual for OxiGuitar's AI assistant. The plugin asks for interface 3.0 and is built against the SDK at tag v0.29.0.",
+      "nodeIds": [
+        "file:src/lib.rs",
+        "config:manifest.json"
+      ]
     },
     {
-      "title": "",
-      "nodeId": "file:ui/export.slint",
-      "summary": "ui/ component",
-      "layer": "UI"
+      "order": 3,
+      "title": "The Export Dialog",
+      "description": "Each format's own choices: choices.rs keeps them as one settings object per format, every choice with its options and a default among them — what the settings don't name, or name wrongly, is the default. ui/export.slint draws them (one FormatOptions component for the four formats: a ComboBox per choice, then the format's note); Options::properties sends the picks, the chosen(int, int) callback records them in a draft, and Export… keeps the draft in the settings while Cancel forgets it.",
+      "nodeIds": [
+        "file:ui/export.slint",
+        "file:src/choices.rs"
+      ]
     },
     {
-      "title": "Cargo.toml",
-      "nodeId": "file:Cargo.toml",
-      "summary": "Cargo.toml component",
-      "layer": "Configuration"
+      "order": 4,
+      "title": "The WAV Encoder",
+      "description": "src/wav.rs is the project's own encoder: a RIFF/WAVE header (44 bytes for integers, 58 for float with its fact chunk) written first with zero length and rewritten at the end with the real one; 16-bit samples get one-step triangular dither from pcm.rs's fixed xorshift, 24-bit are rounded, float passes through; past 4 GiB the export fails saying so. It is the format every program opens, and the limit the manual warns about.",
+      "nodeIds": [
+        "file:src/wav.rs"
+      ]
     },
     {
-      "title": "ci.yml",
-      "nodeId": "file:.github/workflows/ci.yml",
-      "summary": ".github/workflows/ci.yml component",
-      "layer": "CI/CD Pipelines"
+      "order": 5,
+      "title": "The Other Encoders",
+      "description": "The three pure-Rust libraries, used as published: flac.rs streams through rusty_flac (a STREAMINFO placeholder first, the real one at the end, as long as the first); mp3.rs streams through rusty_mp3 and completes the LAME Info/Xing tag at the end for gapless playback; opus.rs streams through opus-pure into Ogg, always at 48 kHz, cutting the last packet's granule back to the song's end (RFC 7845 §4.4). pcm.rs's Quantizer serves the WAV and FLAC integer paths.",
+      "nodeIds": [
+        "file:src/flac.rs",
+        "file:src/mp3.rs",
+        "file:src/opus.rs",
+        "file:src/pcm.rs"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "The Contract Suite",
+      "description": "tests/contract.rs builds the crate as export.oxp and checks it through OxiGuitar's own plugin host, as the app would load it: every format must pass its exporter checks and its options view's showing-and-closing check. tests/suite.json tells the runner what to build (package oxiguitar-export-plugin, library oxiguitar_export_plugin), and the same contract runs against the newest OxiGuitar release in test-all.py's second stage.",
+      "nodeIds": [
+        "file:tests/contract.rs",
+        "config:tests/suite.json"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Testing and CI",
+      "description": "scripts/test-all.py is the one command that runs everything: every Rust test, the plugin contract against the newest OxiGuitar release (fetched once into the shared cache), and the Features-page check — every feature names a test that exists. CI (.github/workflows/ci.yml) runs it per system plus the licence check, with ci-success as the gate branch rules require; release.yml and publish.yml build and publish the packages, docs.yml publishes the manual.",
+      "nodeIds": [
+        "file:scripts/test-all.py",
+        "pipeline:.github/workflows/ci.yml"
+      ]
     }
   ]
 }
