@@ -1,87 +1,1152 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "53f3264b38906d98c3b737a0f4c320b46323550a",
-  "generatedAt": "2026-11-07T21:05:29.041Z",
+  "gitCommitHash": "874ee3e4f4ce7154de8a72409d167cf246395733",
+  "generatedAt": "2026-12-12T05:46:42.075Z",
   "files": {
-    "src/lib.rs": {
-      "filePath": "src/lib.rs",
-      "contentHash": "f8a4cc5319de369786c6a4f3d3f7bc33de4c16c5f0be12d2a2145f7a6d0b8f8c",
+    ".github/dependabot.yml": {
+      "filePath": ".github/dependabot.yml",
+      "contentHash": "b0ddef8a72c67cb34f232072cfcc4add23a82cc793edf2e71d5820bc98bc809b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    ".github/pull_request_template.md": {
+      "filePath": ".github/pull_request_template.md",
+      "contentHash": "c47f34a75288774376f03a880fd7d180746f6034a5e345700913de091adc3f5f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "1bcb24be05091638f04b1961aa181e1de741780402b5a7521dc459088f30504d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 175,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/docs.yml": {
+      "filePath": ".github/workflows/docs.yml",
+      "contentHash": "a5ca3aa0d6afa76a0f8fffff6197a27185a2630421c68acd96b8172abe0e3c2c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/publish.yml": {
+      "filePath": ".github/workflows/publish.yml",
+      "contentHash": "2bfe0d6d3e208851bcd9ceb88b527e63dc139d1236084b63aa5277ff9de501f2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release.yml": {
+      "filePath": ".github/workflows/release.yml",
+      "contentHash": "df3b12a50740e730f78c42f438d3b9264a0268f84e6e67726d47f362871b74be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": false
+    },
+    "CHANGELOG.md": {
+      "filePath": "CHANGELOG.md",
+      "contentHash": "bd676fd7d3b8245b3a7a8d3339d1d4cf93df47ee2f415f15b6fd9995d40f269a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 102,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "d048d570b0f478536d7648b6343a01ec808b9a8b0cab5305890522531c0ec930",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "CONTRIBUTING.md": {
+      "filePath": "CONTRIBUTING.md",
+      "contentHash": "9d644156c5a031acb4fdb16146d55cdf03fa4a193005adea8462ed5271cb2d0c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "9a0518b3ae0b7525d39f9a011078fa05dd6dd292d3b883372b0cd9c5253822ee",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "ae0125cbc7ae6270c9baefdb7289abf27016277067564177eca1a3f66a0bff67",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": false
+    },
+    "build-oxp.sh": {
+      "filePath": "build-oxp.sh",
+      "contentHash": "6fa68094b087b6d1291a4a7033d13f3dd9b3a839cf9c7cee460c264c9f63d2ee",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 79,
+      "hasStructuralAnalysis": false
+    },
+    "clippy.toml": {
+      "filePath": "clippy.toml",
+      "contentHash": "f47870687bec93d43189402220733f9f496cb22ec33914d2c35c4dc65c3ffa11",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "deny.toml": {
+      "filePath": "deny.toml",
+      "contentHash": "e3533f4749ad3b5cc1868bf4a1ac96a33af22c34c142249de95883fda9e27bd7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/book.toml": {
+      "filePath": "docs/manual/book.toml",
+      "contentHash": "d26b9d711368ccdbe4d4c8bc505c6ba3671b9f847f95e8aa67d365185037e140",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/README.md": {
+      "filePath": "docs/manual/src/README.md",
+      "contentHash": "8697fd7a5795d600964cbb04e3f4b975609dd183a92e9fb24374c9582a2f8df8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/SUMMARY.md": {
+      "filePath": "docs/manual/src/SUMMARY.md",
+      "contentHash": "35dc29a0ace2b5ef09922c25cd012c70d52fd234410cbaaa0db01b7d6f7dd482",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/credits.md": {
+      "filePath": "docs/manual/src/credits.md",
+      "contentHash": "6d352ac3cbee1c96487dab556d73ee070184482e8cfb7908743e07af6d7ae3e8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/features.md": {
+      "filePath": "docs/manual/src/features.md",
+      "contentHash": "601073f8c424c55f6ec10352b488f9d4d59eb82a4c937fb3c9bbd7488f8aa6bc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/how-it-works.md": {
+      "filePath": "docs/manual/src/how-it-works.md",
+      "contentHash": "21e38045e8d62a18d59b85d1c08c98416484cb209f2ef09e78bd7b6adc289117",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/install.md": {
+      "filePath": "docs/manual/src/install.md",
+      "contentHash": "e1f098c240232da7218d6a858820eeeaa4b5d930a50aa7d89610d659ec9a6dfb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/requirements.md": {
+      "filePath": "docs/manual/src/requirements.md",
+      "contentHash": "06d7f810424fd5d231b2f40be696ea831e705fc1cf13741ddebeb1399a322ebb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/testing.md": {
+      "filePath": "docs/manual/src/testing.md",
+      "contentHash": "88096db11a4f12f5c3429d354a7c8ac0270389ddafc4a381dacf38c39cdb8e8c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "docs/manual/src/use-cases.md": {
+      "filePath": "docs/manual/src/use-cases.md",
+      "contentHash": "a63cd398bb77d1f0bc5f2d172ec9a01483f2dcfe587ab63a6e953560b62928f3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": false
+    },
+    "manifest.json": {
+      "filePath": "manifest.json",
+      "contentHash": "e77baae87099d2967d21e0297bf857744470cff6fe8bffde909e08aacf9f0a2b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "rustfmt.toml": {
+      "filePath": "rustfmt.toml",
+      "contentHash": "d461d42d0e324e3bd489a46e068794c0358a9f542c90495ed15ee2e581cb66ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/apt-install.sh": {
+      "filePath": "scripts/apt-install.sh",
+      "contentHash": "d606561debc45b9bae8a67a795d18331c47808cba1641803251be82707b6b664",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 141,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/test-all.py": {
+      "filePath": "scripts/test-all.py",
+      "contentHash": "374f7453d6246c4fe59ed3d51adc808dacc155e8f821ea4467b71f98dc8d97cb",
       "functions": [
         {
-          "name": "bytes",
-          "owner": "Depth",
+          "name": "resolved",
+          "params": [
+            "cmd",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "run_capture",
+          "params": [
+            "cmd",
+            "cwd",
+            "env",
+            "timeout"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "stream",
+          "params": [
+            "cmd",
+            "out",
+            "env",
+            "on_line",
+            "cwd"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "load_suite",
           "params": [],
-          "returnType": "u16",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "host_triple",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "this_os",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "this_arch",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "applies_here",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "why_not_here",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "repository",
+          "params": [
+            "suite"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "sha256_of",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "describe_corpus",
+          "params": [
+            "corpus",
+            "out"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "exe_key",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "package_name",
+          "params": [
+            "package_id"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "run_stage",
+          "params": [
+            "stage",
+            "out",
+            "env",
+            "args"
+          ],
+          "exported": true,
+          "lineCount": 46
+        },
+        {
+          "name": "run_setup",
+          "params": [
+            "step",
+            "out",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "parse_features",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "matches",
+          "params": [
+            "token",
+            "tests"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "check_features",
+          "params": [
+            "path",
+            "tests",
+            "stages"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "version_key",
+          "params": [
+            "tag"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "latest_core_tag",
+          "params": [
+            "out"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "exe",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "cargo_target_dir",
+          "params": [
+            "cwd",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "cargo_with_progress",
+          "params": [
+            "cmd",
+            "cwd",
+            "out",
+            "env",
+            "label"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "cache_dir",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "prepare_core",
+          "params": [
+            "args",
+            "out",
+            "env"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "core_reads_archives",
+          "params": [
+            "core"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "pack_plugin",
+          "params": [
+            "library",
+            "manifest",
+            "folder",
+            "file"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "build_plugin_files",
+          "params": [
+            "suite",
+            "args",
+            "out",
+            "env",
+            "dest",
+            "archives"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "run_contract",
+          "params": [
+            "core",
+            "files",
+            "out",
+            "env",
+            "needed"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "info_text",
+          "params": [
+            "cli",
+            "file",
+            "env",
+            "names"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "plugin_names",
+          "params": [
+            "suite"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "fetch_readers",
+          "params": [
+            "core",
+            "names",
+            "out",
+            "env",
+            "out_dir"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "corpus_through_core",
+          "params": [
+            "core",
+            "plugin_dir",
+            "corpus",
+            "cfg",
+            "out",
+            "env",
+            "out_dir",
+            "ours",
+            "readers"
+          ],
+          "exported": true,
+          "lineCount": 92
+        },
+        {
+          "name": "env_info",
+          "params": [
+            "args",
+            "suite",
+            "corpus_info"
+          ],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "read_corpus_reports",
+          "params": [
+            "report_dir"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "tail",
+          "params": [
+            "lines",
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "write_summary",
+          "params": [
+            "path",
+            "info",
+            "stages",
+            "results",
+            "failures",
+            "crashes",
+            "corpus_reports",
+            "features",
+            "log_name",
+            "contract_fails",
+            "hashes"
+          ],
+          "exported": true,
+          "lineCount": 107
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 227
+        }
+      ],
+      "classes": [
+        {
+          "name": "Out",
+          "methods": [
+            "__init__",
+            "stamp",
+            "logline",
+            "section",
+            "say",
+            "_clear_bar",
+            "progress",
+            "end_progress",
+            "close"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "Cargo",
+          "methods": [
+            "__init__",
+            "_count_lock_packages",
+            "build",
+            "ident",
+            "list_tests",
+            "test_id",
+            "run"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 158
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "_dt"
+          ]
+        },
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "platform",
+          "specifiers": [
+            "platform"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "urllib.error",
+          "specifiers": [
+            "urllib.error"
+          ]
+        },
+        {
+          "source": "urllib.parse",
+          "specifiers": [
+            "urllib.parse"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "Out",
+        "resolved",
+        "run_capture",
+        "stream",
+        "load_suite",
+        "host_triple",
+        "this_os",
+        "this_arch",
+        "applies_here",
+        "why_not_here",
+        "repository",
+        "sha256_of",
+        "describe_corpus",
+        "exe_key",
+        "package_name",
+        "Cargo",
+        "run_stage",
+        "run_setup",
+        "parse_features",
+        "matches",
+        "check_features",
+        "version_key",
+        "latest_core_tag",
+        "exe",
+        "cargo_target_dir",
+        "cargo_with_progress",
+        "cache_dir",
+        "prepare_core",
+        "core_reads_archives",
+        "pack_plugin",
+        "build_plugin_files",
+        "run_contract",
+        "info_text",
+        "plugin_names",
+        "fetch_readers",
+        "corpus_through_core",
+        "env_info",
+        "read_corpus_reports",
+        "tail",
+        "write_summary",
+        "main"
+      ],
+      "totalLines": 1394,
+      "hasStructuralAnalysis": true
+    },
+    "src/choices.rs": {
+      "filePath": "src/choices.rs",
+      "contentHash": "f234f4e726714b4c6f7c9f5623c8171433537c1ffa68d44481941bcdafb5b859",
+      "functions": [
+        {
+          "name": "id",
+          "owner": "Kind",
+          "params": [],
+          "returnType": "&'static str",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "options",
+          "owner": "Kind",
+          "params": [],
+          "returnType": "&'static str",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "of",
+          "owner": "Kind",
+          "params": [
+            "id"
+          ],
+          "returnType": "Option<Kind>",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "fields",
+          "owner": "Kind",
+          "params": [],
+          "returnType": "&'static [Field]",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "note",
+          "owner": "Kind",
+          "params": [],
+          "returnType": "&'static str",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "object",
+          "owner": "",
+          "params": [
+            "settings",
+            "kind"
+          ],
+          "returnType": "Map<String, Value>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "picked",
+          "owner": "",
+          "params": [
+            "object",
+            "field"
+          ],
+          "returnType": "usize",
           "exported": true,
           "lineCount": 7
         },
         {
           "name": "key",
-          "owner": "Depth",
-          "params": [],
-          "returnType": "u64",
-          "exported": false,
-          "lineCount": 7
-        },
-        {
-          "name": "title",
-          "owner": "Depth",
-          "params": [],
+          "owner": "",
+          "params": [
+            "object",
+            "field"
+          ],
           "returnType": "&'static str",
-          "exported": false,
-          "lineCount": 7
+          "exported": true,
+          "lineCount": 3
         },
         {
-          "name": "default",
-          "owner": null,
-          "params": [],
-          "returnType": "Format",
-          "exported": false,
+          "name": "picks",
+          "owner": "",
+          "params": [
+            "settings",
+            "kind"
+          ],
+          "returnType": "Picks",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "get",
+          "owner": "Picks",
+          "params": [
+            "key"
+          ],
+          "returnType": "&'static str",
+          "exported": true,
           "lineCount": 6
         },
         {
-          "name": "from_settings",
-          "owner": "Format",
+          "name": "rate",
+          "owner": "Picks",
+          "params": [],
+          "returnType": "u32",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "Kind",
+          "methods": [
+            "id",
+            "options",
+            "of",
+            "fields",
+            "note"
+          ],
+          "properties": [
+            "Wav",
+            "Flac",
+            "Mp3",
+            "Opus"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "Field",
+          "methods": [],
+          "properties": [
+            "key",
+            "label",
+            "options",
+            "default"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "Picks",
+          "methods": [
+            "get",
+            "rate"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_plugin::serde_json",
+          "specifiers": [
+            "Map",
+            "Value"
+          ]
+        }
+      ],
+      "exports": [
+        "Kind",
+        "id",
+        "options",
+        "of",
+        "fields",
+        "note",
+        "Field",
+        "object",
+        "picked",
+        "key",
+        "picks",
+        "Picks",
+        "get",
+        "rate"
+      ],
+      "totalLines": 252,
+      "hasStructuralAnalysis": true
+    },
+    "src/flac.rs": {
+      "filePath": "src/flac.rs",
+      "contentHash": "c5e51b064bad063c248f29678a9b0cdf1b211af7c69ce10ba56ae96350f97ad9",
+      "functions": [
+        {
+          "name": "fmt",
+          "owner": null,
           "params": [
+            "f"
+          ],
+          "returnType": "std::fmt::Result",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "failed",
+          "owner": "",
+          "params": [
+            "e"
+          ],
+          "returnType": "Error",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "start",
+          "owner": "Flac",
+          "params": [
+            "bits",
+            "rate"
+          ],
+          "returnType": "Result<(Flac, Vec<u8>), Error>",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "samples",
+          "owner": "Flac",
+          "params": [
+            "interleaved"
+          ],
+          "returnType": "Result<Vec<u8>, Error>",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "finish",
+          "owner": "Flac",
+          "params": [],
+          "returnType": "(Vec<u8>, Vec<u8>)",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "Flac",
+          "methods": [
+            "fmt",
+            "start",
+            "samples",
+            "finish"
+          ],
+          "properties": [
+            "encoder",
+            "quantizer",
+            "ints"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Error",
+            "ErrorKind"
+          ]
+        },
+        {
+          "source": "crate::pcm",
+          "specifiers": [
+            "Quantizer"
+          ]
+        }
+      ],
+      "exports": [
+        "Flac",
+        "start",
+        "samples",
+        "finish"
+      ],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib.rs": {
+      "filePath": "src/lib.rs",
+      "contentHash": "a01e30fd283004b0faf1a872823592f428a8a9c1bbb7d02b4368b79beb7410c2",
+      "functions": [
+        {
+          "name": "start",
+          "owner": "Encoding",
+          "params": [
+            "kind",
             "settings"
           ],
-          "returnType": "Format",
-          "exported": true,
-          "lineCount": 14
+          "returnType": "Result<(Encoding, u32, Vec<u8>), Error>",
+          "exported": false,
+          "lineCount": 25
         },
         {
-          "name": "header",
-          "owner": "Format",
+          "name": "samples",
+          "owner": "Encoding",
           "params": [
-            "frames"
+            "interleaved"
           ],
-          "returnType": "Vec<u8>",
-          "exported": true,
-          "lineCount": 28
-        },
-        {
-          "name": "next",
-          "owner": "Export",
-          "params": [],
-          "returnType": "f32",
+          "returnType": "Result<Vec<u8>, Error>",
           "exported": false,
           "lineCount": 8
         },
         {
-          "name": "sixteen",
-          "owner": "Export",
-          "params": [
-            "v"
-          ],
-          "returnType": "i16",
+          "name": "finish",
+          "owner": "Encoding",
+          "params": [],
+          "returnType": "Result<ExportEnd, Error>",
           "exported": false,
-          "lineCount": 4
+          "lineCount": 12
         },
         {
           "name": "export",
-          "owner": "Wav",
+          "owner": "Exporter",
           "params": [],
-          "returnType": "std::sync::MutexGuard<'_, Option<Export>>",
+          "returnType": "std::sync::MutexGuard<'_, Option<Encoding>>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "not_started",
+          "owner": "",
+          "params": [],
+          "returnType": "Error",
           "exported": false,
           "lineCount": 3
         },
@@ -91,7 +1156,7 @@
           "params": [],
           "returnType": "Result<ExportStart, Error>",
           "exported": false,
-          "lineCount": 12
+          "lineCount": 6
         },
         {
           "name": "samples",
@@ -101,7 +1166,7 @@
           ],
           "returnType": "Result<Vec<u8>, Error>",
           "exported": false,
-          "lineCount": 27
+          "lineCount": 6
         },
         {
           "name": "finish",
@@ -111,26 +1176,55 @@
           ],
           "returnType": "Result<ExportEnd, Error>",
           "exported": false,
-          "lineCount": 10
+          "lineCount": 7
         },
         {
-          "name": "content",
-          "owner": null,
+          "name": "current",
+          "owner": "Options",
           "params": [],
-          "returnType": "TabContent",
+          "returnType": "Map<String, Value>",
           "exported": false,
-          "lineCount": 48
+          "lineCount": 4
         },
         {
-          "name": "on",
-          "owner": null,
+          "name": "properties",
+          "owner": "Options",
+          "params": [],
+          "returnType": "Vec<(String, View)>",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "choose",
+          "owner": "Options",
           "params": [
-            "widget",
-            "event"
+            "field",
+            "option"
           ],
           "returnType": "Result<(), Error>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "closed",
+          "owner": "Options",
+          "params": [
+            "ok"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "index",
+          "owner": "",
+          "params": [
+            "args",
+            "i"
+          ],
+          "returnType": "Option<usize>",
           "exported": false,
-          "lineCount": 15
+          "lineCount": 6
         },
         {
           "name": "start",
@@ -138,9 +1232,9 @@
           "params": [
             "host"
           ],
-          "returnType": "Result<WavPlugin, Error>",
+          "returnType": "Result<ExportPlugin, Error>",
           "exported": false,
-          "lineCount": 9
+          "lineCount": 20
         },
         {
           "name": "audio_exporter",
@@ -150,63 +1244,80 @@
           ],
           "returnType": "Option<&dyn AudioExporter>",
           "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "ui",
+          "owner": null,
+          "params": [],
+          "returnType": "Option<&dyn Ui>",
+          "exported": false,
           "lineCount": 3
         },
         {
-          "name": "settings_window",
-          "owner": null,
-          "params": [],
-          "returnType": "Option<&dyn Tab>",
+          "name": "options_of",
+          "owner": "ExportPlugin",
+          "params": [
+            "view"
+          ],
+          "returnType": "Option<&Options>",
           "exported": false,
-          "lineCount": 3
+          "lineCount": 4
+        },
+        {
+          "name": "shown",
+          "owner": null,
+          "params": [
+            "view",
+            "_track"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "callback",
+          "owner": null,
+          "params": [
+            "view",
+            "callback",
+            "args"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "closed",
+          "owner": null,
+          "params": [
+            "view",
+            "accepted"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": true,
+          "lineCount": 6
         }
       ],
       "classes": [
         {
-          "name": "Depth",
+          "name": "Encoding",
           "methods": [
-            "bytes",
-            "key",
-            "title"
+            "start",
+            "samples",
+            "finish"
           ],
           "properties": [
-            "Sixteen",
-            "TwentyFour",
-            "Float"
+            "Wav",
+            "Flac",
+            "Mp3",
+            "Opus"
           ],
-          "exported": true,
-          "lineCount": 8
-        },
-        {
-          "name": "Format",
-          "methods": [
-            "default",
-            "from_settings",
-            "header"
-          ],
-          "properties": [
-            "depth",
-            "rate"
-          ],
-          "exported": true,
+          "exported": false,
           "lineCount": 6
         },
         {
-          "name": "Export",
-          "methods": [
-            "next",
-            "sixteen"
-          ],
-          "properties": [
-            "format",
-            "frames",
-            "noise"
-          ],
-          "exported": false,
-          "lineCount": 7
-        },
-        {
-          "name": "Wav",
+          "name": "Exporter",
           "methods": [
             "export",
             "start",
@@ -214,34 +1325,43 @@
             "finish"
           ],
           "properties": [
+            "kind",
             "host",
             "export"
           ],
           "exported": true,
-          "lineCount": 4
+          "lineCount": 5
         },
         {
-          "name": "Window",
+          "name": "Options",
           "methods": [
-            "content",
-            "on"
+            "current",
+            "properties",
+            "choose",
+            "closed"
           ],
           "properties": [
-            "host"
+            "kind",
+            "host",
+            "draft"
           ],
           "exported": true,
-          "lineCount": 3
+          "lineCount": 6
         },
         {
-          "name": "WavPlugin",
+          "name": "ExportPlugin",
           "methods": [
             "start",
             "audio_exporter",
-            "settings_window"
+            "ui",
+            "options_of",
+            "shown",
+            "callback",
+            "closed"
           ],
           "properties": [
-            "wav",
-            "window"
+            "exporters",
+            "options"
           ],
           "exported": true,
           "lineCount": 4
@@ -271,37 +1391,451 @@
             "ExportStart",
             "Host",
             "Plugin",
-            "Row",
-            "Tab",
-            "TabContent",
-            "TabEvent",
-            "Widget"
+            "TrackView",
+            "Ui"
+          ]
+        },
+        {
+          "source": "choices",
+          "specifiers": [
+            "Kind"
+          ]
+        }
+      ],
+      "exports": [
+        "Exporter",
+        "Options",
+        "properties",
+        "choose",
+        "closed",
+        "ExportPlugin"
+      ],
+      "totalLines": 410,
+      "hasStructuralAnalysis": true
+    },
+    "src/mp3.rs": {
+      "filePath": "src/mp3.rs",
+      "contentHash": "957bfab59be637cd4b31a5494512eec4093beb98603f0222fcd3840a5ca9dc61",
+      "functions": [
+        {
+          "name": "fmt",
+          "owner": null,
+          "params": [
+            "f"
+          ],
+          "returnType": "std::fmt::Result",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "failed",
+          "owner": "",
+          "params": [
+            "e"
+          ],
+          "returnType": "Error",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "config",
+          "owner": "",
+          "params": [
+            "key"
+          ],
+          "returnType": "Mp3EncoderConfig",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "start",
+          "owner": "Mp3",
+          "params": [
+            "quality",
+            "rate"
+          ],
+          "returnType": "Mp3",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "drain",
+          "owner": "Mp3",
+          "params": [],
+          "returnType": "Result<Vec<u8>, Error>",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "samples",
+          "owner": "Mp3",
+          "params": [
+            "interleaved"
+          ],
+          "returnType": "Result<Vec<u8>, Error>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "finish",
+          "owner": "Mp3",
+          "params": [],
+          "returnType": "Result<(Vec<u8>, Option<Vec<u8>>), Error>",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "Mp3",
+          "methods": [
+            "fmt",
+            "start",
+            "drain",
+            "samples",
+            "finish"
+          ],
+          "properties": [
+            "encoder",
+            "rate"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Error",
+            "ErrorKind"
+          ]
+        },
+        {
+          "source": "rusty_mp3",
+          "specifiers": [
+            "Mp3Encoder",
+            "Mp3EncoderConfig"
+          ]
+        }
+      ],
+      "exports": [
+        "Mp3",
+        "config",
+        "start",
+        "samples",
+        "finish"
+      ],
+      "totalLines": 118,
+      "hasStructuralAnalysis": true
+    },
+    "src/opus.rs": {
+      "filePath": "src/opus.rs",
+      "contentHash": "c228e0498eb1006a3b93c4a3723aa76a2bcd81e328b370f30b58ffd78110baa3",
+      "functions": [
+        {
+          "name": "fmt",
+          "owner": null,
+          "params": [
+            "f"
+          ],
+          "returnType": "std::fmt::Result",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "failed",
+          "owner": "",
+          "params": [
+            "e"
+          ],
+          "returnType": "Error",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "start",
+          "owner": "Opus",
+          "params": [
+            "kbps"
+          ],
+          "returnType": "Result<(Opus, Vec<u8>), Error>",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "encode",
+          "owner": "Opus",
+          "params": [
+            "duration"
+          ],
+          "returnType": "Result<(), Error>",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "samples",
+          "owner": "Opus",
+          "params": [
+            "interleaved"
+          ],
+          "returnType": "Result<Vec<u8>, Error>",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "finish",
+          "owner": "Opus",
+          "params": [],
+          "returnType": "Result<Vec<u8>, Error>",
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [
+        {
+          "name": "Opus",
+          "methods": [
+            "fmt",
+            "start",
+            "encode",
+            "samples",
+            "finish"
+          ],
+          "properties": [
+            "encoder",
+            "writer",
+            "pending",
+            "frames",
+            "pre_skip",
+            "packet"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "imports": [
+        {
+          "source": "opus_pure",
+          "specifiers": [
+            "Application",
+            "MAX_PACKET_BYTES",
+            "OggOpusWriter",
+            "OpusEncoder",
+            "OpusHead",
+            "RateControl",
+            "Signal"
+          ]
+        },
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Error",
+            "ErrorKind"
+          ]
+        }
+      ],
+      "exports": [
+        "Opus",
+        "start",
+        "samples",
+        "finish"
+      ],
+      "totalLines": 146,
+      "hasStructuralAnalysis": true
+    },
+    "src/pcm.rs": {
+      "filePath": "src/pcm.rs",
+      "contentHash": "4996be93603b5dcae6a354ff7d58fd6ddb46d9bac790be25047a91885897acbb",
+      "functions": [
+        {
+          "name": "new",
+          "owner": "Quantizer",
+          "params": [
+            "bits"
+          ],
+          "returnType": "Quantizer",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "next",
+          "owner": "Quantizer",
+          "params": [],
+          "returnType": "f32",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "sample",
+          "owner": "Quantizer",
+          "params": [
+            "v"
+          ],
+          "returnType": "i32",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "Quantizer",
+          "methods": [
+            "new",
+            "next",
+            "sample"
+          ],
+          "properties": [
+            "bits",
+            "noise"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "Quantizer",
+        "new",
+        "sample"
+      ],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "src/wav.rs": {
+      "filePath": "src/wav.rs",
+      "contentHash": "c553e148a59b5c232bf2a4a3d31fa435f0a6ec7cdc7e08be3d161a96cac0af82",
+      "functions": [
+        {
+          "name": "of",
+          "owner": "Depth",
+          "params": [
+            "key"
+          ],
+          "returnType": "Depth",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "bytes",
+          "owner": "Depth",
+          "params": [],
+          "returnType": "u16",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "header",
+          "owner": "",
+          "params": [
+            "depth",
+            "rate",
+            "frames"
+          ],
+          "returnType": "Vec<u8>",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "start",
+          "owner": "Wav",
+          "params": [
+            "depth",
+            "rate"
+          ],
+          "returnType": "(Wav, Vec<u8>)",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "samples",
+          "owner": "Wav",
+          "params": [
+            "interleaved"
+          ],
+          "returnType": "Result<Vec<u8>, Error>",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "finish",
+          "owner": "Wav",
+          "params": [],
+          "returnType": "Vec<u8>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "Depth",
+          "methods": [
+            "of",
+            "bytes"
+          ],
+          "properties": [
+            "Sixteen",
+            "TwentyFour",
+            "Float"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "Wav",
+          "methods": [
+            "start",
+            "samples",
+            "finish"
+          ],
+          "properties": [
+            "depth",
+            "rate",
+            "frames",
+            "quantizer"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "oxiguitar_plugin",
+          "specifiers": [
+            "Error",
+            "ErrorKind"
+          ]
+        },
+        {
+          "source": "crate::pcm",
+          "specifiers": [
+            "Quantizer"
           ]
         }
       ],
       "exports": [
         "Depth",
+        "of",
         "bytes",
-        "Format",
-        "from_settings",
         "header",
         "Wav",
-        "Window",
-        "WavPlugin"
+        "start",
+        "samples",
+        "finish"
       ],
-      "totalLines": 483,
+      "totalLines": 213,
       "hasStructuralAnalysis": true
     },
     "tests/contract.rs": {
       "filePath": "tests/contract.rs",
-      "contentHash": "4d21ef6ddde2100d769d3eea087d96dfed308f21c9a1ddf020cac6db57d65660",
+      "contentHash": "fa874c23bcbcd1905842eece4a0a59f9b1eb48dd614342ac8d42d7c497d45db4",
       "functions": [
         {
           "name": "the_plugin_file_keeps_the_contract",
           "owner": "",
           "params": [],
           "exported": false,
-          "lineCount": 17
+          "lineCount": 30
         }
       ],
       "classes": [],
@@ -314,167 +1848,27 @@
         }
       ],
       "exports": [],
-      "totalLines": 28,
+      "totalLines": 41,
       "hasStructuralAnalysis": true
     },
-    "Cargo.toml": {
-      "filePath": "Cargo.toml",
-      "contentHash": "152166115128406cc7a73dfd51f6d272192908546e3690ea4162d11c2a853620",
+    "tests/suite.json": {
+      "filePath": "tests/suite.json",
+      "contentHash": "47b7c8116ace3fddcef50f6ef47c2e3a197e0e95a131518de3348831c89715a2",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 55,
+      "totalLines": 7,
       "hasStructuralAnalysis": false
     },
-    "manifest.json": {
-      "filePath": "manifest.json",
-      "contentHash": "4c25d492e40895563f80437b24e9144d914ed6700b8812618ffda31f4002f63d",
+    "ui/export.slint": {
+      "filePath": "ui/export.slint",
+      "contentHash": "cb06b38217c5f8b29cd9465e5e6c913a05607851eeca3e4697d1547f1d216d2a",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 15,
-      "hasStructuralAnalysis": false
-    },
-    "build-oxp.sh": {
-      "filePath": "build-oxp.sh",
-      "contentHash": "bd34203c1ffdc79d73737b9c5a0fc06782bccf49365a711cd7f60ed8a2eb0991",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 57,
-      "hasStructuralAnalysis": false
-    },
-    "scripts/check-dco.sh": {
-      "filePath": "scripts/check-dco.sh",
-      "contentHash": "09c2fc940f2e61ebbfe8f266bcbcb8c1aafd454ea078a1288566a0465a27570d",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 71,
-      "hasStructuralAnalysis": false
-    },
-    "clippy.toml": {
-      "filePath": "clippy.toml",
-      "contentHash": "f47870687bec93d43189402220733f9f496cb22ec33914d2c35c4dc65c3ffa11",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 6,
-      "hasStructuralAnalysis": false
-    },
-    "deny.toml": {
-      "filePath": "deny.toml",
-      "contentHash": "e3533f4749ad3b5cc1868bf4a1ac96a33af22c34c142249de95883fda9e27bd7",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 65,
-      "hasStructuralAnalysis": false
-    },
-    "rustfmt.toml": {
-      "filePath": "rustfmt.toml",
-      "contentHash": "d461d42d0e324e3bd489a46e068794c0358a9f542c90495ed15ee2e581cb66ad",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 4,
-      "hasStructuralAnalysis": false
-    },
-    "CHANGELOG.md": {
-      "filePath": "CHANGELOG.md",
-      "contentHash": "2187851d2b7b8408d3b0e2d55fa91d7abbd2028f037efb74379aef0170530018",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 27,
-      "hasStructuralAnalysis": false
-    },
-    "CLAUDE.md": {
-      "filePath": "CLAUDE.md",
-      "contentHash": "00c789ae73bf397045d4ec626609386bf3c2cabc51dd01c9dbae34c774d608a7",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 34,
-      "hasStructuralAnalysis": false
-    },
-    "CONTRIBUTING.md": {
-      "filePath": "CONTRIBUTING.md",
-      "contentHash": "0c2c40fa6d4c15205eb5a4436820ebb174070b2f10cd698dbeb00f0655b0b41e",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 43,
-      "hasStructuralAnalysis": false
-    },
-    "README.md": {
-      "filePath": "README.md",
-      "contentHash": "45f6a630b9e6c32ad85fdb44a2cb4635b4c1351a2de75a962248175d573c4dce",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 29,
-      "hasStructuralAnalysis": false
-    },
-    ".github/dependabot.yml": {
-      "filePath": ".github/dependabot.yml",
-      "contentHash": "1d177c4b52c244956069a6269ed50492bb649dcaebb1a1b1ef9d610835eeb2d3",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 25,
-      "hasStructuralAnalysis": false
-    },
-    ".github/pull_request_template.md": {
-      "filePath": ".github/pull_request_template.md",
-      "contentHash": "2725627b502bd9a41e49fa5324897c4c507ae2dc69a726057c974456140b6213",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 16,
-      "hasStructuralAnalysis": false
-    },
-    ".github/workflows/ci.yml": {
-      "filePath": ".github/workflows/ci.yml",
-      "contentHash": "147a2717a8b17c4cfc8241873ff15bb5ba4a284c43756059bc4bd251c1e3d195",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 175,
-      "hasStructuralAnalysis": false
-    },
-    ".github/workflows/release.yml": {
-      "filePath": ".github/workflows/release.yml",
-      "contentHash": "05e542ed8a08f72ecd78ed6d7aa078319de66730491cdaa5010bfdbeedc857f3",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 39,
-      "hasStructuralAnalysis": false
-    },
-    ".github/workflows/publish.yml": {
-      "filePath": ".github/workflows/publish.yml",
-      "contentHash": "9e9558a0014ba86d7094778e0f523f7cd5b0f878213641035823951dd75a7e13",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 29,
+      "totalLines": 44,
       "hasStructuralAnalysis": false
     }
   }
