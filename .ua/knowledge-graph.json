@@ -3,21 +3,21 @@
   "project": {
     "name": "oxiguitar-export",
     "languages": [
-      "rust",
-      "python",
-      "slint",
-      "shell",
-      "yaml",
+      "json",
       "markdown",
+      "python",
+      "rust",
+      "shell",
+      "slint",
       "toml",
-      "json"
+      "yaml"
     ],
     "frameworks": [
       "Slint"
     ],
     "description": "OxiGuitar's audio export plugin: File → Export Audio… plays the whole song, or the selected bars, through every instrument, amp and mixer setting, faster than real time, and writes the result as a WAV, FLAC, MP3 or Opus file, each format with its own choices in the export dialog. All four encoders are pure Rust — WAV is the project's own code, FLAC, MP3 and Opus go through rusty_flac, rusty_mp3 and opus-pure, used as published — so there are no C libraries. It took the place of the older WAV plugin (oxiguitar.wav, up to version 0.1.2) and needs the MIDI plugin, which makes the sound. Fully offline: it uploads and downloads nothing.",
-    "analyzedAt": "2026-12-12T05:43:03.000Z",
-    "gitCommitHash": "874ee3e4f4ce7154de8a72409d167cf246395733"
+    "analyzedAt": "2026-12-14T13:15:52.345Z",
+    "gitCommitHash": "2c41d14d7931cd74ec6f82d6cc9671eb2c736f97"
   },
   "nodes": [
     {
@@ -144,19 +144,6 @@
         "rustfmt",
         "config",
         "formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:CHANGELOG.md",
-      "name": "CHANGELOG.md",
-      "type": "document",
-      "filePath": "CHANGELOG.md",
-      "summary": "The Keep-a-Changelog record: [Unreleased] security — serde_json 1.0.157 for RUSTSEC-2026-0649 and -0650; 0.6.2 — the manifest names the manual (mateusrdp/oxiguitar-ai#29), the SDK at tag v0.29.0 (interface 3.3); 0.6.1 — the SDK at tag v0.25.0; 0.6.0 — plugin interface 3.0 (mateusrdp/oxiguitar#358); 0.5.0 — interface 2.0 (#346); and earlier versions.",
-      "tags": [
-        "documentation",
-        "changelog",
-        "release"
       ],
       "complexity": "simple"
     },
@@ -1961,6 +1948,19 @@
         "start"
       ],
       "complexity": "simple"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "name": "CHANGELOG.md",
+      "type": "document",
+      "filePath": "CHANGELOG.md",
+      "summary": "The Keep-a-Changelog record: [Unreleased] security — serde_json 1.0.157 for RUSTSEC-2026-0649 and -0650, and serde 1.0.230 because serde 1.0.229 (with serde_core and serde_derive) was yanked from crates.io; 0.6.2 — the manifest names the manual (mateusrdp/oxiguitar-ai#29), the SDK at tag v0.29.0 (interface 3.3); 0.6.1 — the SDK at tag v0.25.0; 0.6.0 — plugin interface 3.0 (mateusrdp/oxiguitar#358); 0.5.0 — interface 2.0 (#346); and earlier versions.",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
@@ -2039,28 +2039,28 @@
       "target": "config:Cargo.toml",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "document:README.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "pipeline:.github/workflows/ci.yml",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CONTRIBUTING.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CONTRIBUTING.md",
@@ -2074,7 +2074,7 @@
       "target": "document:CONTRIBUTING.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:README.md",
@@ -2095,70 +2095,70 @@
       "target": "document:docs/manual/src/use-cases.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/README.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/credits.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/how-it-works.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/install.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/requirements.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/use-cases.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/features.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/features.md",
@@ -2179,14 +2179,14 @@
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/how-it-works.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/how-it-works.md",
@@ -2249,7 +2249,7 @@
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/testing.md",
@@ -2280,207 +2280,200 @@
       "weight": 0.6
     },
     {
-      "source": "document:.github/pull_request_template.md",
-      "target": "document:CHANGELOG.md",
-      "type": "references",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
       "source": "file:scripts/apt-install.sh",
       "target": "function:scripts/apt-install.sh:rotate_mirrors",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/apt-install.sh",
       "target": "function:scripts/apt-install.sh:watched_apt",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "class:scripts/test-all.py:Cargo",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "class:scripts/test-all.py:Out",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:build_plugin_files",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:cache_dir",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:cargo_with_progress",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:check_features",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:corpus_through_core",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:describe_corpus",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:env_info",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:fetch_readers",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:info_text",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:latest_core_tag",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:main",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:pack_plugin",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:parse_features",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:plugin_names",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:prepare_core",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_capture",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_contract",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_setup",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_stage",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:stream",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:tail",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:this_os",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:write_summary",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
       "target": "class:src/choices.rs:Field",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2494,7 +2487,7 @@
       "target": "class:src/choices.rs:Kind",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2508,7 +2501,7 @@
       "target": "class:src/choices.rs:Picks",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2522,7 +2515,7 @@
       "target": "function:src/choices.rs:fields",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2536,7 +2529,7 @@
       "target": "function:src/choices.rs:get",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2550,7 +2543,7 @@
       "target": "function:src/choices.rs:id",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2564,7 +2557,7 @@
       "target": "function:src/choices.rs:key",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2578,7 +2571,7 @@
       "target": "function:src/choices.rs:note",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2592,7 +2585,7 @@
       "target": "function:src/choices.rs:object",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2606,7 +2599,7 @@
       "target": "function:src/choices.rs:of",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2620,7 +2613,7 @@
       "target": "function:src/choices.rs:options",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2634,7 +2627,7 @@
       "target": "function:src/choices.rs:picked",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2648,7 +2641,7 @@
       "target": "function:src/choices.rs:picks",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2662,7 +2655,7 @@
       "target": "function:src/choices.rs:rate",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/choices.rs",
@@ -2676,7 +2669,7 @@
       "target": "class:src/flac.rs:Flac",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/flac.rs",
@@ -2687,17 +2680,10 @@
     },
     {
       "source": "file:src/flac.rs",
-      "target": "file:src/pcm.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/flac.rs",
       "target": "function:src/flac.rs:finish",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/flac.rs",
@@ -2711,7 +2697,7 @@
       "target": "function:src/flac.rs:samples",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/flac.rs",
@@ -2725,7 +2711,7 @@
       "target": "function:src/flac.rs:start",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/flac.rs",
@@ -2739,7 +2725,7 @@
       "target": "class:src/lib.rs:ExportPlugin",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -2753,7 +2739,7 @@
       "target": "class:src/lib.rs:Exporter",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -2767,7 +2753,7 @@
       "target": "class:src/lib.rs:Options",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -2775,48 +2761,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/choices.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/flac.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/mp3.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/opus.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/pcm.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib.rs",
-      "target": "file:src/wav.rs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:src/lib.rs",
@@ -2830,21 +2774,21 @@
       "target": "function:src/lib.rs:audio_exporter",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:callback",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:choose",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -2858,7 +2802,7 @@
       "target": "function:src/lib.rs:closed",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -2872,14 +2816,14 @@
       "target": "function:src/lib.rs:finish",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:properties",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -2893,28 +2837,28 @@
       "target": "function:src/lib.rs:samples",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:shown",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:start",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/mp3.rs",
       "target": "class:src/mp3.rs:Mp3",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/mp3.rs",
@@ -2928,7 +2872,7 @@
       "target": "function:src/mp3.rs:config",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/mp3.rs",
@@ -2942,14 +2886,14 @@
       "target": "function:src/mp3.rs:drain",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/mp3.rs",
       "target": "function:src/mp3.rs:finish",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/mp3.rs",
@@ -2963,7 +2907,7 @@
       "target": "function:src/mp3.rs:samples",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/mp3.rs",
@@ -2977,7 +2921,7 @@
       "target": "function:src/mp3.rs:start",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/mp3.rs",
@@ -2991,7 +2935,7 @@
       "target": "class:src/opus.rs:Opus",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/opus.rs",
@@ -3005,14 +2949,14 @@
       "target": "function:src/opus.rs:encode",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/opus.rs",
       "target": "function:src/opus.rs:finish",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/opus.rs",
@@ -3026,7 +2970,7 @@
       "target": "function:src/opus.rs:samples",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/opus.rs",
@@ -3040,7 +2984,7 @@
       "target": "function:src/opus.rs:start",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/opus.rs",
@@ -3054,7 +2998,7 @@
       "target": "class:src/pcm.rs:Quantizer",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/pcm.rs",
@@ -3068,7 +3012,7 @@
       "target": "function:src/pcm.rs:new",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/pcm.rs",
@@ -3082,14 +3026,14 @@
       "target": "function:src/pcm.rs:next",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/pcm.rs",
       "target": "function:src/pcm.rs:sample",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/pcm.rs",
@@ -3103,7 +3047,7 @@
       "target": "class:src/wav.rs:Depth",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/wav.rs",
@@ -3117,7 +3061,7 @@
       "target": "class:src/wav.rs:Wav",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/wav.rs",
@@ -3125,97 +3069,161 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:bytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:bytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:finish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:finish",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:header",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:header",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:of",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:of",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:samples",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:samples",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/wav.rs",
+      "target": "function:src/wav.rs:start",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/flac.rs",
+      "target": "file:src/pcm.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/choices.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/flac.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/mp3.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/opus.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/pcm.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib.rs",
+      "target": "file:src/wav.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     },
     {
       "source": "file:src/wav.rs",
       "target": "file:src/pcm.rs",
       "type": "imports",
       "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:bytes",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:bytes",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:finish",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:finish",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:header",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:header",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:of",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:of",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:samples",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:samples",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:start",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
-      "source": "file:src/wav.rs",
-      "target": "function:src/wav.rs:start",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [
