@@ -1,7 +1,7 @@
 [package]
 name = "oxiguitar-export-plugin"
 description = "The OxiGuitar audio export plugin: File → Export Audio…, the score's sound as a WAV, FLAC, MP3 or Opus file, each format with its own choices in the export dialog."
-version = "0.6.3"
+version = "1.0.0"
 edition = "2024"
 # Rust from rustup, raised only when something needs it (CONTRIBUTING.md).
 rust-version = "1.99"
@@ -23,11 +23,11 @@ oxp = []
 # The SDK, from OxiGuitar's repository at the tag of its newest release
 # (the plugin interface manifest.json asks for). Nothing of OxiGuitar's is
 # on crates.io.
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0" }
 
 # The encoders, all pure Rust, used as published (CREDITS in README.md).
 # FLAC: streams frame by frame, STREAMINFO written over at the end.
-rusty_flac = "0.5.1"
+rusty_flac = "0.6.0"
 # MP3: streams frame by frame, the gapless Info/Xing frame written over the
 # first one at the end.
 rusty_mp3 = "1.0.6"
@@ -50,7 +50,7 @@ todo = "warn"
 [dev-dependencies]
 # The contract suite (tests/contract.rs) builds the .oxp file and checks it
 # through OxiGuitar's own plugin host.
-oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
+oxiguitar-plugin-test = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0" }
 
 [profile.release]
 # Small files. Keep the default `panic = "unwind"`: a panic is then caught

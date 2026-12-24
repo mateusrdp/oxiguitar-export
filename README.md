@@ -4,7 +4,7 @@ The audio export plugin for [OxiGuitar](https://github.com/mateusrdp/oxiguitar),
 
 In plain words: this plugin saves a song as an audio file, with every instrument, amp and mixer setting you hear in OxiGuitar. WAV and FLAC keep every detail (FLAC at about half the size); MP3 and Opus are small files for sharing. The [manual](https://mateusrdp.github.io/oxiguitar-export/) explains sample rates, bit depth, dither and lossy formats.
 
-- Plugin file `export.oxp`, id `oxiguitar.export`. Until 0.1.2 it was the WAV plugin (`oxiguitar-wav`, `wav.oxp`, id `oxiguitar.wav`); OxiGuitar no longer loads that old file, which was built for an older plugin interface. You can remove the old package (`oxiguitar-wav`, or the Flatpak `io.github.mateusrdp.OxiGuitar.Plugin.wav`).
+- Plugin file `export.oxp`, id `oxiguitar.export`.
 - Each format's choices show in the export dialog under its **Format** list, kept with **Export…** and forgotten with **Cancel**:
 
 | Format | Choices | Default |
@@ -24,7 +24,7 @@ The manual is at <https://mateusrdp.github.io/oxiguitar-export/>. Its source is 
 
 ## Install
 
-Every [release](https://github.com/mateusrdp/oxiguitar-export/releases) holds a zip per system (Linux x86_64 and ARM64, Windows x86_64 and ARM64, macOS), a `.deb` and an `.rpm` for Linux, a per-user Windows installer (no administrator needed), a macOS `.pkg`, and a `SHA256SUMS` file. The [manual's install page](https://mateusrdp.github.io/oxiguitar-export/install.html) says which one to use and how to keep it updated. The plugin needs OxiGuitar 0.29 or later (plugin interface 3.3); its 0.2 releases work with 0.21.2 and later.
+Every [release](https://github.com/mateusrdp/oxiguitar-export/releases) holds a zip per system (Linux x86_64 and ARM64, Windows x86_64 and ARM64, macOS), a `.deb` and an `.rpm` for Linux, a per-user Windows installer (no administrator needed), a macOS `.pkg`, and a `SHA256SUMS` file. The [manual's install page](https://mateusrdp.github.io/oxiguitar-export/install.html) says which one to use and how to keep it updated. The plugin needs OxiGuitar 1.0 or later; its 0.2 releases work with 0.21.2 and later.
 
 ## Build and test
 
@@ -50,7 +50,7 @@ The manual's [Credits](https://mateusrdp.github.io/oxiguitar-export/credits.html
 
 ## History
 
-This plugin lived in the OxiGuitar repository until its version 0.11.0. Its history came along; an issue number such as `mateusrdp/oxiguitar#123` in an old commit message is in that repository.
+This plugin lived in the OxiGuitar repository at first. Its history came along; an issue number such as `mateusrdp/oxiguitar#123` in an old commit message is in that repository.
 
 ## Licence
 

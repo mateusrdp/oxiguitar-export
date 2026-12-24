@@ -6,6 +6,15 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
+The first public, stable release, made for OxiGuitar 1.0. The versions before it were for testers and aren't supported.
+
+### Changed
+
+- Built on OxiGuitar's v1.0.0 SDK.
+- The manual and README no longer mention the WAV plugin this one replaced.
+
 ## [0.6.3] - 2026-12-20
 
 ### Changed
