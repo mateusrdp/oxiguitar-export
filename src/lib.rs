@@ -13,7 +13,6 @@
 //!   changes a draft: OK on the export dialog keeps the picks in the
 //!   plugin's settings before the export starts, Cancel forgets them
 //!   ([`choices`]).
-//! - It was the WAV plugin (`oxiguitar.wav`) until 0.1.2.
 
 use std::sync::Mutex;
 
