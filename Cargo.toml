@@ -27,7 +27,7 @@ oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0
 
 # The encoders, all pure Rust, used as published (CREDITS in README.md).
 # FLAC: streams frame by frame, STREAMINFO written over at the end.
-rusty_flac = "0.6.0"
+rusty_flac = "0.7.1"
 # MP3: streams frame by frame, the gapless Info/Xing frame written over the
 # first one at the end.
 rusty_mp3 = "1.0.6"
